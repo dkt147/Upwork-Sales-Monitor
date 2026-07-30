@@ -647,9 +647,11 @@
   </div>
 </body>
 <script>
+  <?php require_once __DIR__ . '/includes/excel_data.php'; ?>
+  const excelData = <?php echo json_encode(getDashboardExcelData(), JSON_UNESCAPED_UNICODE); ?>;
   function initProfiles() {
     if (!localStorage.getItem('upwork_profiles')) {
-      const defaultProfiles = [{
+      const defaultProfiles = (excelData.profiles && excelData.profiles.length > 0 ? excelData.profiles : [{
         id: 'p1',
         name: 'Daniyal',
         niche: 'Bidder',
@@ -682,7 +684,7 @@
             hours: 40
           }
         ]
-      }];
+      }]);
       localStorage.setItem('upwork_profiles', JSON.stringify(defaultProfiles));
     }
   }
@@ -699,6 +701,17 @@
 
   function saveProfilesToStorage() {
     localStorage.setItem('upwork_profiles', JSON.stringify(profiles));
+    syncProfilesToExcel();
+  }
+
+  function syncProfilesToExcel() {
+    fetch('includes/save_profiles.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(profiles)
+    }).then(res => res.json()).then(data => {
+      if (!data.success) console.warn('Excel sync (profiles) failed:', data);
+    }).catch(err => console.warn('Excel sync (profiles) failed:', err));
   }
 
   function closeModal(id) {
@@ -997,8 +1010,10 @@
     renderProposalList();
     renderAllProfiles();
   }
-  document.getElementById('page-title').textContent = 'Profiles';
-  document.getElementById('page-bread').textContent = 'System / Profiles';
+  const navPageTitle = document.getElementById('page-title');
+  if (navPageTitle) navPageTitle.textContent = 'Profiles';
+  const navPageBread = document.getElementById('page-bread');
+  if (navPageBread) navPageBread.textContent = 'System / Profiles';
   renderAllProfiles();
 </script>
 

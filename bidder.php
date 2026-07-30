@@ -461,9 +461,11 @@
   </div>
 </body>
 <script>
+  <?php require_once __DIR__ . '/includes/excel_data.php'; ?>
+  const excelData = <?php echo json_encode(getDashboardExcelData(), JSON_UNESCAPED_UNICODE); ?>;
   function initBidders() {
     if (!localStorage.getItem('upwork_bidders')) {
-      const defaultBidders = [{
+      const defaultBidders = (excelData.bidders && excelData.bidders.length > 0 ? excelData.bidders : [{
         id: 'b1',
         name: 'Haris',
         contact: 'Haris@yopmail.com',
@@ -473,7 +475,7 @@
         notes: 'Test',
         createdAt: 'Jul 29, 2026',
         updatedAt: 'Jul 29, 2026'
-      }];
+      }]);
       localStorage.setItem('upwork_bidders', JSON.stringify(defaultBidders));
     }
   }
@@ -493,6 +495,17 @@
 
   function saveBiddersToStorage() {
     localStorage.setItem('upwork_bidders', JSON.stringify(bidders));
+    syncBiddersToExcel();
+  }
+
+  function syncBiddersToExcel() {
+    fetch('includes/save_bidders.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bidders)
+    }).then(res => res.json()).then(data => {
+      if (!data.success) console.warn('Excel sync (bidders) failed:', data);
+    }).catch(err => console.warn('Excel sync (bidders) failed:', err));
   }
 
   function closeModal(id) {
@@ -637,8 +650,10 @@
     saveBiddersToStorage();
     renderBidders();
   }
-  document.getElementById('page-title').textContent = 'Bidders';
-  document.getElementById('page-bread').textContent = 'System / Bidders';
+  const navPageTitle = document.getElementById('page-title');
+  if (navPageTitle) navPageTitle.textContent = 'Bidders';
+  const navPageBread = document.getElementById('page-bread');
+  if (navPageBread) navPageBread.textContent = 'System / Bidders';
   renderBidders();
 </script>
 
