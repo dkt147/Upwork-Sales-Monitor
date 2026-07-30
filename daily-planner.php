@@ -8,26 +8,26 @@
 </head>
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3250;
-    --accent: #14a800;
-    --accentbg: rgba(20, 168, 0, 0.1);
-    --yellow: #f4c542;
-    --yellowbg: rgba(244, 197, 66, 0.1);
-    --red: #e05555;
-    --redbg: rgba(224, 85, 85, 0.1);
-    --blue: #4a9eff;
-    --bluebg: rgba(74, 158, 255, 0.1);
-    --purple: #9b59f7;
-    --purplebg: rgba(155, 89, 247, 0.1);
-    --text: #e8eaf0;
-    --text2: #8890b0;
-    --text3: #5a6080;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --radius: 10px;
-    --sidebar-width: 210px;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: #e5e7eb;
+    --accent: #10b981;
+    --accentbg: rgba(16, 185, 129, 0.1);
+    --yellow: #f59e0b;
+    --yellowbg: rgba(245, 158, 11, 0.1);
+    --red: #ef4444;
+    --redbg: rgba(239, 68, 68, 0.1);
+    --blue: #3b82f6;
+    --bluebg: rgba(59, 130, 246, 0.1);
+    --purple: #8b5cf6;
+    --purplebg: rgba(139, 92, 246, 0.1);
+    --text: #1f2937;
+    --text2: #6b7280;
+    --text3: #9ca3af;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --sidebar-width: 220px;
   }
 
   * {
@@ -55,7 +55,7 @@
   }
 
   .content {
-    padding: 24px 20px;
+    padding: 24px 32px;
     flex: 1;
   }
 
@@ -64,6 +64,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px;
+    box-shadow: var(--shadow);
   }
 
   .card-title {
@@ -85,7 +86,6 @@
     flex: 1;
   }
 
-  /* Form Inputs */
   input,
   textarea,
   select {
@@ -105,6 +105,7 @@
   select:focus {
     outline: none;
     border-color: var(--accent);
+    background: #fff;
   }
 
   textarea {
@@ -132,7 +133,7 @@
   }
 
   .btn-primary:hover {
-    background: #1dbb00;
+    background: #059669;
   }
 
   .btn-ghost {
@@ -143,7 +144,7 @@
 
   .btn-ghost:hover {
     color: var(--text);
-    border-color: #5a6080;
+    background: #e5e7eb;
   }
 
   .btn-sm {
@@ -183,7 +184,6 @@
     color: var(--yellow);
   }
 
-  /* Todo List */
   .todo-item {
     display: flex;
     align-items: flex-start;
@@ -245,6 +245,10 @@
     border: 1px solid var(--border);
   }
 
+  .mt-14 {
+    margin-top: 14px;
+  }
+
   @media (max-width: 900px) {
     .section-row {
       flex-direction: column;
@@ -259,7 +263,6 @@
       <?php include 'includes/navbar.php'; ?>
       <div class="content">
         <div class="page active" id="page-planner">
-
           <div
             style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
             <div>
@@ -272,64 +275,44 @@
               <button class="btn btn-ghost" onclick="changeDate(1)">Next →</button>
             </div>
           </div>
-
           <div class="section-row">
             <div style="flex:1.2">
-              <!-- Notes -->
               <div class="card">
                 <div class="card-title">📝 Notes</div>
-                <textarea id="daily-notes" placeholder="Write your notes for today..." style="min-height:130px;"
-                  oninput="saveNotes()"></textarea>
+                <textarea id="daily-notes" placeholder="Write your notes for today..."
+                  style="min-height:130px;"></textarea>
               </div>
-
-              <!-- Todos -->
-              <div class="card mt-14" style="margin-top:14px;">
+              <div class="card mt-14">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
                   <div class="card-title" style="margin-bottom:0;">✅ Todos</div>
                   <span style="font-size:11px;color:var(--text3);" id="todo-counter"></span>
                 </div>
-
                 <div class="quick-add">
                   <select id="todo-priority" style="width:90px;padding:6px;">
                     <option value="high">🔴 High</option>
                     <option value="med" selected>🟡 Med</option>
                     <option value="low">🟢 Low</option>
                   </select>
-
-                  <!-- Assign to Bidder Dropdown -->
                   <select id="todo-bidder" style="width:110px;padding:6px;">
                     <option value="">-- Assign --</option>
                   </select>
-
                   <textarea id="todo-input" placeholder="Add a task and press Enter..." style="min-height:50px;"
                     onkeydown="if(event.key==='Enter'){event.preventDefault(); addTodo();}"></textarea>
-
                   <button class="btn btn-primary btn-sm" onclick="addTodo()" style="flex-shrink:0;">Add</button>
                 </div>
-
-                <div id="todos-list">
-                  <!-- Generated Dynamically -->
-                </div>
+                <div id="todos-list"></div>
               </div>
             </div>
-
-            <!-- Right Sidebar -->
             <div style="flex:1">
               <div class="card">
                 <div class="card-title">📋 Active Profile Quick-Log</div>
-                <div id="profile-quicklog">
-                  <!-- Generated Dynamically -->
-                </div>
+                <div id="profile-quicklog"></div>
               </div>
-
-              <div class="card mt-14" style="margin-top:14px;">
+              <div class="card mt-14">
                 <div class="card-title">🧑‍💼 Bidder Contacts</div>
-                <div id="bidder-contacts">
-                  <!-- Generated Dynamically -->
-                </div>
+                <div id="bidder-contacts"></div>
               </div>
-
-              <div class="card mt-14" style="margin-top:14px;">
+              <div class="card mt-14">
                 <div class="card-title">💱 USD → PKR Converter</div>
                 <div style="display:flex;flex-direction:column;gap:10px;">
                   <input id="usd-amount" type="number" min="0" step="0.01" placeholder="Amount in USD" />
@@ -342,7 +325,6 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
       <?php include 'includes/footer.php'; ?>
@@ -350,63 +332,82 @@
   </div>
 </body>
 <script>
-  /* ============================================================
-   * MOCK DATA (Matches bidder.php, payment.php, profile.php)
-   * ============================================================ */
-  const bidders = [{
-      id: 'b1',
-      name: 'Haris',
-      contact: 'Haris@yopmail.com'
-    },
-    {
-      id: 'b2',
-      name: 'Aisha Khan',
-      contact: '+123456789'
-    },
-    {
-      id: 'b3',
-      name: 'Rahul Sharma',
-      contact: '+987654321'
-    },
-    {
-      id: 'b4',
-      name: 'Maria Jones',
-      contact: '+1122334455'
-    }
-  ];
-  let profiles = [{
-      id: 'p1',
-      name: 'Daniyal',
-      bidderId: 'b1',
-      proposals: 9995
-    },
-    {
-      id: 'p2',
-      name: 'John Dev Profile',
-      bidderId: 'b2',
-      proposals: 14
-    },
-    {
-      id: 'p3',
-      name: 'Sarah Copywriting',
-      bidderId: 'b2',
-      proposals: 8
-    },
-    {
-      id: 'p4',
-      name: 'Design Pro',
-      bidderId: 'b4',
-      proposals: 5
-    }
-  ];
-  /* ============================================================
-   * STATE (Notes & Todos stored per date)
-   * ============================================================ */
-  const state = {
-    notes: {}, // { '2026-07-29': 'text content', ... }
-    todos: {}, // { '2026-07-29': [ {id, text, priority, bidder, done}, ... ] }
-    currentDate: getTodayStr() // YYYY-MM-DD
-  };
+  function loadBidders() {
+    const stored = localStorage.getItem('upwork_bidders');
+    return stored ? JSON.parse(stored) : [{
+        id: 'b1',
+        name: 'Haris',
+        contact: 'Haris@yopmail.com'
+      },
+      {
+        id: 'b2',
+        name: 'Aisha Khan',
+        contact: '+123456789'
+      },
+      {
+        id: 'b3',
+        name: 'Rahul Sharma',
+        contact: '+987654321'
+      },
+      {
+        id: 'b4',
+        name: 'Maria Jones',
+        contact: '+1122334455'
+      }
+    ];
+  }
+
+  function loadProfiles() {
+    const stored = localStorage.getItem('upwork_profiles');
+    return stored ? JSON.parse(stored) : [{
+        id: 'p1',
+        name: 'Daniyal',
+        bidderId: 'b1',
+        proposals: []
+      },
+      {
+        id: 'p2',
+        name: 'John Dev Profile',
+        bidderId: 'b2',
+        proposals: []
+      },
+      {
+        id: 'p3',
+        name: 'Sarah Copywriting',
+        bidderId: 'b2',
+        proposals: []
+      },
+      {
+        id: 'p4',
+        name: 'Design Pro',
+        bidderId: 'b4',
+        proposals: []
+      }
+    ];
+  }
+  let bidders = loadBidders();
+  let profiles = loadProfiles();
+  const NOTES_KEY = 'daily_notes';
+  const TODOS_KEY = 'daily_todos';
+
+  function loadDayData() {
+    const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}');
+    const todos = JSON.parse(localStorage.getItem(TODOS_KEY) || '{}');
+    return {
+      notes,
+      todos
+    };
+  }
+
+  function saveDayData(notes, todos) {
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
+  }
+  let {
+    notes,
+    todos
+  } = loadDayData();
+  let currentDate = getTodayStr();
 
   function getTodayStr() {
     return new Date().toISOString().slice(0, 10);
@@ -446,31 +447,25 @@
     const pkr = usd * USD_TO_PKR_RATE;
     result.textContent = `${formatPkr(pkr)} (${usd.toFixed(2)} USD × ${USD_TO_PKR_RATE})`;
   }
-  /* ============================================================
-   * DATE NAVIGATION & UI UPDATE
-   * ============================================================ */
+
   function changeDate(delta) {
     if (delta === 0) {
-      state.currentDate = getTodayStr();
+      currentDate = getTodayStr();
     } else {
-      const d = new Date(state.currentDate + 'T12:00:00');
+      const d = new Date(currentDate + 'T12:00:00');
       d.setDate(d.getDate() + delta);
-      state.currentDate = d.toISOString().slice(0, 10);
+      currentDate = d.toISOString().slice(0, 10);
     }
     renderPlanner();
   }
 
   function renderPlanner() {
-    // Update Header
-    document.getElementById('planner-date-label').textContent = formatDateDisplay(state.currentDate);
-    // Load Notes
-    document.getElementById('daily-notes').value = state.notes[state.currentDate] || '';
-    // Render Todos
+    document.getElementById('planner-date-label').textContent = formatDateDisplay(currentDate);
+    const note = notes[currentDate] || '';
+    document.getElementById('daily-notes').value = note;
     renderTodos();
-    // Render Right Sidebar
     renderProfileQuickLog();
     renderBidderContacts();
-    // Populate Todo Bidder dropdown
     const sel = document.getElementById('todo-bidder');
     const curVal = sel.value;
     sel.innerHTML = '<option value="">-- Assign --</option>';
@@ -479,83 +474,78 @@
     });
     sel.value = curVal;
   }
-  /* ============================================================
-   * NOTES (History per date)
-   * ============================================================ */
+
   function saveNotes() {
     const val = document.getElementById('daily-notes').value;
     if (val.trim() === '') {
-      delete state.notes[state.currentDate];
+      delete notes[currentDate];
     } else {
-      state.notes[state.currentDate] = val;
+      notes[currentDate] = val;
     }
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
   }
-  /* ============================================================
-   * TODOS (Add, Toggle, Delete)
-   * ============================================================ */
+  document.getElementById('daily-notes').addEventListener('input', saveNotes);
+
   function addTodo() {
     const input = document.getElementById('todo-input');
     const text = input.value.trim();
     if (!text) return;
     const priority = document.getElementById('todo-priority').value;
     const bidderId = document.getElementById('todo-bidder').value;
-    if (!state.todos[state.currentDate]) {
-      state.todos[state.currentDate] = [];
-    }
-    state.todos[state.currentDate].push({
+    if (!todos[currentDate]) todos[currentDate] = [];
+    todos[currentDate].push({
       id: 't' + Date.now(),
-      text: text,
-      priority: priority,
+      text,
+      priority,
       bidder: bidderId,
       done: false
     });
+    localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
     input.value = '';
     renderTodos();
   }
 
   function toggleTodo(id) {
-    const todos = state.todos[state.currentDate] || [];
-    const todo = todos.find(t => t.id === id);
+    const list = todos[currentDate] || [];
+    const todo = list.find(t => t.id === id);
     if (todo) {
       todo.done = !todo.done;
+      localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
       renderTodos();
     }
   }
 
   function deleteTodo(id) {
     if (!confirm('Delete this task?')) return;
-    const todos = state.todos[state.currentDate] || [];
-    state.todos[state.currentDate] = todos.filter(t => t.id !== id);
+    const list = todos[currentDate] || [];
+    todos[currentDate] = list.filter(t => t.id !== id);
+    localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
     renderTodos();
   }
 
   function renderTodos() {
     const list = document.getElementById('todos-list');
     const counter = document.getElementById('todo-counter');
-    const todos = state.todos[state.currentDate] || [];
-    const done = todos.filter(t => t.done).length;
-    counter.textContent = `${done}/${todos.length} done`;
-    if (todos.length === 0) {
+    const dayTodos = todos[currentDate] || [];
+    const done = dayTodos.filter(t => t.done).length;
+    counter.textContent = `${done}/${dayTodos.length} done`;
+    if (dayTodos.length === 0) {
       list.innerHTML = '<div style="color:var(--text3);font-size:13px;padding:8px 0;">No tasks for today.</div>';
       return;
     }
-    list.innerHTML = todos.map(t => {
+    list.innerHTML = dayTodos.map(t => {
       const bidderName = t.bidder ?
         `<span class="badge" style="margin-left:6px;">${getBidderName(t.bidder)}</span>` : '';
-      return `
-        <div class="todo-item priority-${t.priority} ${t.done ? 'done' : ''}">
-          <div style="display:flex;align-items:center;gap:8px;flex:1;">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onclick="toggleTodo('${t.id}')" style="width:16px;height:16px;flex-shrink:0;accent-color:var(--accent);">
-            <div class="todo-text">${t.text} ${bidderName}</div>
-          </div>
-          <button onclick="deleteTodo('${t.id}')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:0 2px;line-height:1;">×</button>
+      return `<div class="todo-item priority-${t.priority} ${t.done ? 'done' : ''}">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onclick="toggleTodo('${t.id}')" style="width:16px;height:16px;flex-shrink:0;accent-color:var(--accent);">
+          <div class="todo-text">${t.text} ${bidderName}</div>
         </div>
-      `;
+        <button onclick="deleteTodo('${t.id}')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:0 2px;line-height:1;">×</button>
+      </div>`;
     }).join('');
   }
-  /* ============================================================
-   * RIGHT SIDEBAR - Active Profiles & Bidders
-   * ============================================================ */
+
   function renderProfileQuickLog() {
     const container = document.getElementById('profile-quicklog');
     if (profiles.length === 0) {
@@ -566,7 +556,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);">
         <div>
           <div style="font-size:13px;font-weight:600;">${p.name}</div>
-          <div style="color:var(--text3);font-size:11px;">${getBidderName(p.bidderId)} · ${p.proposals} bids</div>
+          <div style="color:var(--text3);font-size:11px;">${getBidderName(p.bidderId)} · ${p.proposals ? p.proposals.length : 0} bids</div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="addBid('${p.id}')">+1 Bid</button>
       </div>
@@ -574,11 +564,20 @@
   }
 
   function addBid(id) {
-    const p = profiles.find(x => x.id === id);
-    if (p) {
-      p.proposals = (p.proposals || 0) + 1;
-      renderProfileQuickLog();
-    }
+    const profile = profiles.find(p => p.id === id);
+    if (!profile) return;
+    if (!profile.proposals) profile.proposals = [];
+    profile.proposals.push({
+      id: 'pr' + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      status: 'submitted',
+      paymentType: 'fixed',
+      amount: 0,
+      hours: 0,
+      link: ''
+    });
+    localStorage.setItem('upwork_profiles', JSON.stringify(profiles));
+    renderProfileQuickLog();
   }
 
   function renderBidderContacts() {
@@ -589,7 +588,7 @@
     }
     container.innerHTML = bidders.map(b => {
       const assigned = profiles.filter(p => p.bidderId === b.id);
-      const totalBids = assigned.reduce((sum, p) => sum + (p.proposals || 0), 0);
+      const totalBids = assigned.reduce((sum, p) => sum + (p.proposals ? p.proposals.length : 0), 0);
       const isWhatsApp = b.contact && b.contact.includes('+');
       return `
         <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);">
@@ -603,9 +602,6 @@
       `;
     }).join('');
   }
-  /* ============================================================
-   * INIT
-   * ============================================================ */
   document.getElementById('page-title').textContent = 'Daily Planner';
   document.getElementById('page-bread').textContent = 'System / Daily Planner';
   renderPlanner();

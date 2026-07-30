@@ -7,28 +7,27 @@
   <title>Profiles</title>
 </head>
 <style>
-  /* CSS same rahega (aapki file se) */
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3250;
-    --accent: #14a800;
-    --accentbg: rgba(20, 168, 0, 0.1);
-    --yellow: #f4c542;
-    --yellowbg: rgba(244, 197, 66, 0.1);
-    --red: #e05555;
-    --redbg: rgba(224, 85, 85, 0.1);
-    --blue: #4a9eff;
-    --bluebg: rgba(74, 158, 255, 0.1);
-    --purple: #9b59f7;
-    --purplebg: rgba(155, 89, 247, 0.1);
-    --text: #e8eaf0;
-    --text2: #8890b0;
-    --text3: #5a6080;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --radius: 10px;
-    --sidebar-width: 210px;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: #e5e7eb;
+    --accent: #10b981;
+    --accentbg: rgba(16, 185, 129, 0.1);
+    --yellow: #f59e0b;
+    --yellowbg: rgba(245, 158, 11, 0.1);
+    --red: #ef4444;
+    --redbg: rgba(239, 68, 68, 0.1);
+    --blue: #3b82f6;
+    --bluebg: rgba(59, 130, 246, 0.1);
+    --purple: #8b5cf6;
+    --purplebg: rgba(139, 92, 246, 0.1);
+    --text: #1f2937;
+    --text2: #6b7280;
+    --text3: #9ca3af;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+    --sidebar-width: 220px;
   }
 
   * {
@@ -56,7 +55,7 @@
   }
 
   .content {
-    padding: 24px 20px;
+    padding: 24px 32px;
     flex: 1;
   }
 
@@ -70,6 +69,7 @@
   .page-title {
     font-size: 24px;
     font-weight: 700;
+    color: var(--text);
   }
 
   .page-sub {
@@ -83,7 +83,7 @@
     align-items: center;
     gap: 6px;
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -98,7 +98,7 @@
   }
 
   .btn-primary:hover {
-    background: #1dbb00;
+    background: #059669;
   }
 
   .btn-ghost {
@@ -109,7 +109,7 @@
 
   .btn-ghost:hover {
     color: var(--text);
-    border-color: #5a6080;
+    background: #e5e7eb;
   }
 
   .btn-danger {
@@ -140,6 +140,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px 20px;
+    box-shadow: var(--shadow);
   }
 
   .profile-top {
@@ -230,11 +231,12 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.5);
     z-index: 999;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    backdrop-filter: blur(4px);
   }
 
   .modal-overlay.open {
@@ -244,13 +246,13 @@
   .modal-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius);
     width: 100%;
-    max-width: 540px;
+    max-width: 640px;
     max-height: 90vh;
     overflow-y: auto;
     padding: 24px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
 
   .modal-header {
@@ -308,6 +310,7 @@
   .form-control:focus {
     outline: none;
     border-color: var(--accent);
+    background: #fff;
   }
 
   textarea.form-control {
@@ -431,7 +434,13 @@
     border-bottom: none;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
+    .grid-3 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
     .grid-3 {
       grid-template-columns: 1fr;
     }
@@ -463,79 +472,53 @@
       <?php include 'includes/footer.php'; ?>
     </div>
   </div>
-
-  <!-- MODAL: Add / Edit Profile -->
   <div class="modal-overlay" id="modal-add-profile">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title" id="add-modal-title">Add Profile</div>
-        <button class="modal-close" onclick="closeModal('modal-add-profile')">×</button>
+        <div class="modal-title" id="add-modal-title">Add Profile</div><button class="modal-close"
+          onclick="closeModal('modal-add-profile')">×</button>
       </div>
       <input type="hidden" id="edit-profile-id">
-      <div class="form-group">
-        <label class="form-label">Profile Name *</label>
-        <input type="text" class="form-control" id="f-name" placeholder="e.g. John Dev Profile">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Niche / Category *</label>
-        <input type="text" class="form-control" id="f-niche" placeholder="e.g. Web Development, Copywriting...">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Assigned Bidder</label>
-        <select class="form-control" id="f-bidder">
+      <div class="form-group"><label class="form-label">Profile Name *</label><input type="text" class="form-control"
+          id="f-name" placeholder="e.g. John Dev Profile"></div>
+      <div class="form-group"><label class="form-label">Niche / Category *</label><input type="text"
+          class="form-control" id="f-niche" placeholder="e.g. Web Development, Copywriting..."></div>
+      <div class="form-group"><label class="form-label">Assigned Bidder</label><select class="form-control"
+          id="f-bidder">
           <option value="">-- Unassigned --</option>
-        </select>
+        </select></div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Start Date</label><input type="date" class="form-control"
+            id="f-start-date"></div>
+        <div class="form-group"><label class="form-label">Deal Close Amount (USD)</label><input type="number"
+            class="form-control" id="f-deal-amount" placeholder="e.g. 5000" min="0"></div>
       </div>
       <div class="form-row-2">
-        <div class="form-group">
-          <label class="form-label">Start Date</label>
-          <input type="date" class="form-control" id="f-start-date">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Deal Close Amount (USD)</label>
-          <input type="number" class="form-control" id="f-deal-amount" placeholder="e.g. 5000" min="0">
-        </div>
+        <div class="form-group"><label class="form-label">Payment Date</label><input type="date" class="form-control"
+            id="f-payment-date"></div>
+        <div class="form-group"><label class="form-label">Due Date</label><input type="date" class="form-control"
+            id="f-due-date"></div>
       </div>
-      <div class="form-row-2">
-        <div class="form-group">
-          <label class="form-label">Payment Date</label>
-          <input type="date" class="form-control" id="f-payment-date">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Due Date</label>
-          <input type="date" class="form-control" id="f-due-date">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Status</label>
-        <select class="form-control" id="f-status">
+      <div class="form-group"><label class="form-label">Status</label><select class="form-control" id="f-status">
           <option value="active">Active</option>
           <option value="paused">Paused</option>
           <option value="optimizing">Optimizing</option>
           <option value="new">New</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Profile URL</label>
-        <input type="text" class="form-control" id="f-url" placeholder="https://www.upwork.com/freelancers/...">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Notes</label>
-        <textarea class="form-control" id="f-notes" placeholder="Notes about this profile..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-ghost" onclick="closeModal('modal-add-profile')">Cancel</button>
-        <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
-      </div>
+        </select></div>
+      <div class="form-group"><label class="form-label">Profile URL</label><input type="text" class="form-control"
+          id="f-url" placeholder="https://..."></div>
+      <div class="form-group"><label class="form-label">Notes</label><textarea class="form-control" id="f-notes"
+          placeholder="Notes..."></textarea></div>
+      <div class="modal-actions"><button class="btn btn-ghost"
+          onclick="closeModal('modal-add-profile')">Cancel</button><button class="btn btn-primary"
+          onclick="saveProfile()">Save Profile</button></div>
     </div>
   </div>
-
-  <!-- MODAL: Profile Detail -->
   <div class="modal-overlay" id="modal-profile-detail">
     <div class="modal-box" style="max-width: 640px;">
       <div class="modal-header">
-        <div class="modal-title" id="detail-title">Profile Detail</div>
-        <button class="modal-close" onclick="closeModal('modal-profile-detail')">×</button>
+        <div class="modal-title" id="detail-title">Profile Detail</div><button class="modal-close"
+          onclick="closeModal('modal-profile-detail')">×</button>
       </div>
       <div id="detail-content">
         <div class="detail-grid">
@@ -594,8 +577,9 @@
                 <tr>
                   <th>#</th>
                   <th>Date</th>
-                  <th>Link</th>
                   <th>Status</th>
+                  <th>Type</th>
+                  <th>Amount / Hours</th>
                 </tr>
               </thead>
               <tbody id="detail-history-list"></tbody>
@@ -603,21 +587,17 @@
           </div>
         </div>
       </div>
-      <div class="modal-actions">
-        <button class="btn btn-danger btn-sm" onclick="deleteFromDetail()">🗑️ Delete</button>
+      <div class="modal-actions"><button class="btn btn-danger btn-sm" onclick="deleteFromDetail()">🗑️ Delete</button>
       </div>
     </div>
   </div>
-
-  <!-- MODAL: Proposal History CRUD -->
   <div class="modal-overlay" id="modal-proposal-history">
-    <div class="modal-box" style="max-width: 580px;">
+    <div class="modal-box" style="max-width: 620px;">
       <div class="modal-header">
-        <div class="modal-title" id="history-modal-title">Proposal History</div>
-        <button class="modal-close" onclick="closeModal('modal-proposal-history')">×</button>
+        <div class="modal-title" id="history-modal-title">Proposal History</div><button class="modal-close"
+          onclick="closeModal('modal-proposal-history')">×</button>
       </div>
-      <input type="hidden" id="history-profile-id">
-      <input type="hidden" id="edit-proposal-id">
+      <input type="hidden" id="history-profile-id"><input type="hidden" id="edit-proposal-id">
       <div class="form-row-2">
         <div class="form-group"><label class="form-label">Proposal Date</label><input type="date" class="form-control"
             id="h-date"></div>
@@ -628,11 +608,22 @@
             <option value="cancelled">Cancelled</option>
             <option value="viewed">Viewed</option>
             <option value="interviewed">Interviewed</option>
-            <option value="closed">Closed</option>
+            <option value="closed">Closed (Won)</option>
           </select></div>
       </div>
       <div class="form-group"><label class="form-label">Proposal Link</label><input type="text" class="form-control"
           id="h-link" placeholder="https://..."></div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Payment Type</label><select class="form-control"
+            id="h-payment-type" onchange="togglePaymentFields()">
+            <option value="fixed">Fixed Price</option>
+            <option value="hourly">Per Hour</option>
+          </select></div>
+        <div class="form-group" id="amount-group"><label class="form-label">Amount (USD)</label><input type="number"
+            class="form-control" id="h-amount" placeholder="e.g. 500" min="0"></div>
+      </div>
+      <div class="form-group" id="hours-group" style="display:none;"><label class="form-label">Total Hours
+          Logged</label><input type="number" class="form-control" id="h-hours" placeholder="e.g. 40" min="0"></div>
       <div class="modal-actions" style="margin-bottom:16px;"><button class="btn btn-primary btn-sm"
           onclick="saveProposal()">💾 Save Proposal</button></div>
       <div style="border-top:1px solid var(--border); padding-top:14px;">
@@ -643,7 +634,8 @@
               <tr>
                 <th>Date</th>
                 <th>Status</th>
-                <th>Link</th>
+                <th>Type</th>
+                <th>Amount / Hours</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -654,44 +646,52 @@
     </div>
   </div>
 </body>
-
 <script>
-  /* ============================================================
-   * FIX: Load Bidders from LocalStorage to Link Data
-   * ============================================================ */
+  function initProfiles() {
+    if (!localStorage.getItem('upwork_profiles')) {
+      const defaultProfiles = [{
+        id: 'p1',
+        name: 'Daniyal',
+        niche: 'Bidder',
+        bidderId: '',
+        startDate: '2026-07-29',
+        dealAmount: 5000,
+        paymentDate: '2026-07-30',
+        dueDate: '2026-08-15',
+        status: 'active',
+        url: 'google.com',
+        notes: 'test',
+        createdAt: 'Jul 29, 2026',
+        updatedAt: 'Jul 29, 2026',
+        proposals: [{
+            id: 'pr1',
+            date: '2026-07-29',
+            link: 'https://upwork.com/job1',
+            status: 'submitted',
+            paymentType: 'fixed',
+            amount: 500,
+            hours: 0
+          },
+          {
+            id: 'pr2',
+            date: '2026-07-28',
+            link: 'https://upwork.com/job2',
+            status: 'interviewed',
+            paymentType: 'hourly',
+            amount: 50,
+            hours: 40
+          }
+        ]
+      }];
+      localStorage.setItem('upwork_profiles', JSON.stringify(defaultProfiles));
+    }
+  }
+  initProfiles();
   const biddersList = JSON.parse(localStorage.getItem('upwork_bidders') || '[]');
 
   function loadProfiles() {
     const stored = localStorage.getItem('upwork_profiles');
-    if (stored) {
-      return JSON.parse(stored);
-    }
-    return [{
-      id: 'p1',
-      name: 'Daniyal',
-      niche: 'Bidder',
-      bidderId: '',
-      startDate: '2026-07-29',
-      dealAmount: 5000,
-      paymentDate: '2026-07-30',
-      dueDate: '2026-08-15',
-      status: 'active',
-      url: 'google.com',
-      notes: 'test',
-      createdAt: 'Jul 29, 2026',
-      updatedAt: 'Jul 29, 2026',
-      proposals: [{
-        id: 'pr1',
-        date: '2026-07-29',
-        link: 'https://upwork.com/job1',
-        status: 'submitted'
-      }, {
-        id: 'pr2',
-        date: '2026-07-28',
-        link: 'https://upwork.com/job2',
-        status: 'interviewed'
-      }]
-    }];
+    return stored ? JSON.parse(stored) : [];
   }
   let profiles = loadProfiles();
   let selectedProfileId = null;
@@ -736,10 +736,7 @@
     }
     grid.innerHTML = profiles.map(p => `
       <div class="profile-card" id="profile-card-${p.id}">
-        <div class="profile-top">
-          <div><div class="profile-name">${p.name}</div></div>
-          <span class="badge ${p.status === 'active' ? 'badge-green' : 'badge-yellow'}">${p.status}</span>
-        </div>
+        <div class="profile-top"><div><div class="profile-name">${p.name}</div></div><span class="badge ${p.status === 'active' ? 'badge-green' : 'badge-yellow'}">${p.status}</span></div>
         <div class="profile-meta-grid">
           <div class="profile-meta-item">Start Date <strong>${p.startDate || '—'}</strong></div>
           <div class="profile-meta-item">Deal Amount <strong>$${p.dealAmount || 0}</strong></div>
@@ -748,9 +745,7 @@
           <div class="profile-meta-item">Bidder <strong>${getBidderName(p.bidderId)}</strong></div>
           <div class="profile-meta-item">Total Proposals <strong>${p.proposals ? p.proposals.length : 0}</strong></div>
         </div>
-        <div class="profile-actions">
-          <button class="btn btn-ghost btn-sm" onclick="openDetails('${p.id}')">Details</button>
-        </div>
+        <div class="profile-actions"><button class="btn btn-ghost btn-sm" onclick="openDetails('${p.id}')">Details</button></div>
       </div>
     `).join('');
   }
@@ -768,7 +763,6 @@
     document.getElementById('f-status').value = 'active';
     document.getElementById('f-url').value = '';
     document.getElementById('f-notes').value = '';
-    /* ✅ DYNAMIC BIDDER DROPDOWN (Linked to bidder.php) */
     const sel = document.getElementById('f-bidder');
     sel.innerHTML = '<option value="">-- Unassigned --</option>';
     biddersList.forEach(b => {
@@ -794,7 +788,7 @@
     const data = {
       name: name,
       niche: niche,
-      bidderId: document.getElementById('f-bidder').value, // ✅ Stores ID now
+      bidderId: document.getElementById('f-bidder').value,
       startDate: document.getElementById('f-start-date').value,
       dealAmount: parseFloat(document.getElementById('f-deal-amount').value) || 0,
       paymentDate: document.getElementById('f-payment-date').value,
@@ -839,7 +833,7 @@
     document.getElementById('d-deal-amount').textContent = profile.dealAmount ? '$' + profile.dealAmount : '—';
     document.getElementById('d-payment-date').textContent = profile.paymentDate || '—';
     document.getElementById('d-due-date').textContent = profile.dueDate || '—';
-    document.getElementById('d-bidder').textContent = getBidderName(profile.bidderId); // ✅ Displays Bidder Name from ID
+    document.getElementById('d-bidder').textContent = getBidderName(profile.bidderId);
     document.getElementById('d-total-proposals').textContent = profile.proposals ? profile.proposals.length : 0;
     const urlEl = document.getElementById('d-url');
     if (profile.url) {
@@ -855,33 +849,17 @@
     const proposals = profile.proposals || [];
     if (proposals.length === 0) {
       historyContainer.innerHTML =
-        '<tr><td colspan="4" style="text-align:center;padding:15px;color:var(--text3);">No proposals logged yet.</td></tr>';
+        '<tr><td colspan="5" style="text-align:center;padding:15px;color:var(--text3);">No proposals logged yet.</td></tr>';
     } else {
-      historyContainer.innerHTML = proposals.map((pr, index) => `
-        <tr><td>${index + 1}</td><td>${pr.date || '—'}</td><td>${pr.link ? `<a href="${pr.link}" target="_blank" style="color:var(--blue);">Link</a>` : '—'}</td><td><span class="badge ${getStatusClass(pr.status)}">${pr.status}</span></td></tr>
-      `).join('');
+      historyContainer.innerHTML = proposals.map((pr, index) => {
+        let typeDisplay = pr.paymentType === 'hourly' ? 'Hourly' : pr.paymentType === 'fixed' ? 'Fixed' : '—';
+        let detailDisplay = '—';
+        if (pr.paymentType === 'hourly') detailDisplay = `$${pr.amount || 0}/hr (${pr.hours || 0}h)`;
+        else if (pr.paymentType === 'fixed') detailDisplay = `$${pr.amount || 0}`;
+        return `<tr><td>${index + 1}</td><td>${pr.date || '—'}</td><td><span class="badge ${getStatusClass(pr.status)}">${pr.status}</span></td><td>${typeDisplay}</td><td>${detailDisplay}</td></tr>`;
+      }).join('');
     }
     document.getElementById('modal-profile-detail').classList.add('open');
-  }
-
-  function editFromDetail() {
-    if (!selectedProfileId) return;
-    const profile = profiles.find(p => p.id === selectedProfileId);
-    if (!profile) return;
-    closeModal('modal-profile-detail');
-    document.getElementById('edit-profile-id').value = profile.id;
-    document.getElementById('add-modal-title').textContent = 'Edit Profile';
-    document.getElementById('f-name').value = profile.name;
-    document.getElementById('f-niche').value = profile.niche;
-    document.getElementById('f-start-date').value = profile.startDate || '';
-    document.getElementById('f-deal-amount').value = profile.dealAmount || '';
-    document.getElementById('f-payment-date').value = profile.paymentDate || '';
-    document.getElementById('f-due-date').value = profile.dueDate || '';
-    document.getElementById('f-status').value = profile.status;
-    document.getElementById('f-url').value = profile.url || '';
-    document.getElementById('f-notes').value = profile.notes || '';
-    openAddProfile();
-    document.getElementById('f-bidder').value = profile.bidderId || '';
   }
 
   function deleteFromDetail() {
@@ -900,24 +878,23 @@
     document.getElementById('h-date').value = new Date().toISOString().slice(0, 10);
     document.getElementById('h-link').value = '';
     document.getElementById('h-status').value = 'submitted';
+    document.getElementById('h-payment-type').value = 'fixed';
+    document.getElementById('h-amount').value = '';
+    document.getElementById('h-hours').value = '';
+    document.getElementById('hours-group').style.display = 'none';
     renderProposalList();
     document.getElementById('modal-proposal-history').classList.add('open');
   }
 
-  function renderProposalList() {
-    const profile = profiles.find(p => p.id === historyProfileId);
-    const container = document.getElementById('proposal-list-container');
-    const proposals = profile ? profile.proposals : [];
-    if (proposals.length === 0) {
-      container.innerHTML =
-        '<tr><td colspan="4" style="text-align:center;padding:15px;color:var(--text3);">No proposals yet.</td></tr>';
-      return;
+  function togglePaymentFields() {
+    const type = document.getElementById('h-payment-type').value;
+    const hoursGroup = document.getElementById('hours-group');
+    if (type === 'hourly') {
+      hoursGroup.style.display = 'block';
+    } else {
+      hoursGroup.style.display = 'none';
+      document.getElementById('h-hours').value = '';
     }
-    container.innerHTML = proposals.map(pr => `
-      <tr><td>${pr.date || '—'}</td><td><span class="badge ${getStatusClass(pr.status)}">${pr.status}</span></td><td>${pr.link ? `<a href="${pr.link}" target="_blank" style="color:var(--blue);">Link</a>` : '—'}</td>
-        <td><button class="btn btn-ghost btn-sm" onclick="editProposalRow('${pr.id}')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteProposalRow('${pr.id}')">🗑️</button></td>
-      </tr>
-    `).join('');
   }
 
   function saveProposal() {
@@ -928,27 +905,32 @@
     const date = document.getElementById('h-date').value;
     const link = document.getElementById('h-link').value.trim();
     const status = document.getElementById('h-status').value;
+    const paymentType = document.getElementById('h-payment-type').value;
+    const amount = parseFloat(document.getElementById('h-amount').value) || 0;
+    const hours = parseInt(document.getElementById('h-hours').value) || 0;
     if (!date) {
       alert('Please select a Proposal Date.');
       return;
     }
+    const payload = {
+      date,
+      link,
+      status,
+      paymentType,
+      amount,
+      hours
+    };
     if (editId) {
       const idx = profile.proposals.findIndex(p => p.id === editId);
       if (idx > -1) {
         profile.proposals[idx] = {
           ...profile.proposals[idx],
-          date,
-          link,
-          status
+          ...payload
         };
       }
     } else {
-      profile.proposals.push({
-        id: 'pr' + Date.now(),
-        date,
-        link,
-        status
-      });
+      payload.id = 'pr' + Date.now();
+      profile.proposals.push(payload);
     }
     profile.updatedAt = new Date().toLocaleDateString('en-US', {
       month: 'short',
@@ -960,8 +942,30 @@
     document.getElementById('h-date').value = new Date().toISOString().slice(0, 10);
     document.getElementById('h-link').value = '';
     document.getElementById('h-status').value = 'submitted';
+    document.getElementById('h-payment-type').value = 'fixed';
+    document.getElementById('h-amount').value = '';
+    document.getElementById('h-hours').value = '';
+    document.getElementById('hours-group').style.display = 'none';
     renderProposalList();
     renderAllProfiles();
+  }
+
+  function renderProposalList() {
+    const profile = profiles.find(p => p.id === historyProfileId);
+    const container = document.getElementById('proposal-list-container');
+    const proposals = profile ? profile.proposals : [];
+    if (proposals.length === 0) {
+      container.innerHTML =
+        '<tr><td colspan="5" style="text-align:center;padding:15px;color:var(--text3);">No proposals yet.</td></tr>';
+      return;
+    }
+    container.innerHTML = proposals.map(pr => {
+      let typeDisplay = pr.paymentType === 'hourly' ? 'Hourly' : pr.paymentType === 'fixed' ? 'Fixed' : '—';
+      let detailDisplay = '—';
+      if (pr.paymentType === 'hourly') detailDisplay = `$${pr.amount}/hr (${pr.hours}h)`;
+      else if (pr.paymentType === 'fixed') detailDisplay = `$${pr.amount}`;
+      return `<tr><td>${pr.date || '—'}</td><td><span class="badge ${getStatusClass(pr.status)}">${pr.status}</span></td><td>${typeDisplay}</td><td>${detailDisplay}</td><td><button class="btn btn-ghost btn-sm" onclick="editProposalRow('${pr.id}')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteProposalRow('${pr.id}')">🗑️</button></td></tr>`;
+    }).join('');
   }
 
   function editProposalRow(id) {
@@ -973,6 +977,10 @@
     document.getElementById('h-date').value = proposal.date || '';
     document.getElementById('h-link').value = proposal.link || '';
     document.getElementById('h-status').value = proposal.status || 'submitted';
+    document.getElementById('h-payment-type').value = proposal.paymentType || 'fixed';
+    document.getElementById('h-amount').value = proposal.amount || '';
+    document.getElementById('h-hours').value = proposal.hours || '';
+    togglePaymentFields();
   }
 
   function deleteProposalRow(id) {

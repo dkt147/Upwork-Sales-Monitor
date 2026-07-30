@@ -8,26 +8,26 @@
 </head>
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3250;
-    --accent: #14a800;
-    --accentbg: rgba(20, 168, 0, 0.1);
-    --yellow: #f4c542;
-    --yellowbg: rgba(244, 197, 66, 0.1);
-    --red: #e05555;
-    --redbg: rgba(224, 85, 85, 0.1);
-    --blue: #4a9eff;
-    --bluebg: rgba(74, 158, 255, 0.1);
-    --purple: #9b59f7;
-    --purplebg: rgba(155, 89, 247, 0.1);
-    --text: #e8eaf0;
-    --text2: #8890b0;
-    --text3: #5a6080;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --radius: 10px;
-    --sidebar-width: 210px;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: #e5e7eb;
+    --accent: #10b981;
+    --accentbg: rgba(16, 185, 129, 0.1);
+    --yellow: #f59e0b;
+    --yellowbg: rgba(245, 158, 11, 0.1);
+    --red: #ef4444;
+    --redbg: rgba(239, 68, 68, 0.1);
+    --blue: #3b82f6;
+    --bluebg: rgba(59, 130, 246, 0.1);
+    --purple: #8b5cf6;
+    --purplebg: rgba(139, 92, 246, 0.1);
+    --text: #1f2937;
+    --text2: #6b7280;
+    --text3: #9ca3af;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --sidebar-width: 220px;
   }
 
   * {
@@ -55,7 +55,7 @@
   }
 
   .content {
-    padding: 24px 20px;
+    padding: 24px 32px;
     flex: 1;
   }
 
@@ -64,6 +64,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px;
+    box-shadow: var(--shadow);
   }
 
   .card-title {
@@ -80,6 +81,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
+    box-shadow: var(--shadow);
   }
 
   .stat-label {
@@ -106,10 +108,6 @@
 
   .stat-blue .stat-value {
     color: var(--blue);
-  }
-
-  .stat-purple .stat-value {
-    color: var(--purple);
   }
 
   .stat-red .stat-value {
@@ -296,120 +294,43 @@
       <div class="content">
         <div class="page active" id="page-analytics">
           <div style="margin-bottom:16px;font-size:20px;font-weight:700;">Analytics</div>
-
           <div class="grid-3" style="margin-bottom:14px">
             <div class="stat-card stat-green">
               <div class="stat-label">Avg Proposals / Profile</div>
-              <div class="stat-value">6.8</div>
-              <div class="stat-sub">Total: 47</div>
+              <div class="stat-value">0</div>
+              <div class="stat-sub">Total: 0</div>
             </div>
             <div class="stat-card stat-blue">
               <div class="stat-label">Monthly Payroll</div>
-              <div class="stat-value">$950</div>
-              <div class="stat-sub">$1,050 paid all-time</div>
+              <div class="stat-value">$0</div>
+              <div class="stat-sub">$0 paid all-time</div>
             </div>
             <div class="stat-card stat-red">
               <div class="stat-label">Unassigned Profiles</div>
-              <div class="stat-value">1</div>
-              <div class="stat-sub">3 assigned</div>
+              <div class="stat-value">0</div>
+              <div class="stat-sub">0 assigned</div>
             </div>
           </div>
-
           <div class="section-row">
             <div class="card" style="flex:1">
               <div class="card-title">Proposals by Profile</div>
-              <div class="chart-bars">
-                <div class="chart-bar-wrap">
-                  <div class="chart-bar-val">14</div>
-                  <div class="chart-bar" style="height:68px"></div>
-                  <div class="chart-bar-label">John</div>
-                </div>
-                <div class="chart-bar-wrap">
-                  <div class="chart-bar-val">8</div>
-                  <div class="chart-bar" style="height:40px"></div>
-                  <div class="chart-bar-label">Sarah</div>
-                </div>
-                <div class="chart-bar-wrap">
-                  <div class="chart-bar-val">5</div>
-                  <div class="chart-bar" style="height:25px"></div>
-                  <div class="chart-bar-label">Design</div>
-                </div>
-              </div>
+              <div class="chart-bars"></div>
             </div>
             <div class="card" style="flex:1">
               <div class="card-title">Bidder Workload</div>
-              <div>
-                <div class="analytics-row">
-                  <div class="analytics-label">Aisha Khan</div>
-                  <div class="analytics-bar-bg">
-                    <div class="analytics-fill" style="width:100%"></div>
-                  </div>
-                  <div class="analytics-val">2</div>
-                </div>
-                <div class="analytics-row">
-                  <div class="analytics-label">Rahul Sharma</div>
-                  <div class="analytics-bar-bg">
-                    <div class="analytics-fill" style="width:50%"></div>
-                  </div>
-                  <div class="analytics-val">1</div>
-                </div>
-                <div class="analytics-row">
-                  <div class="analytics-label">Maria Jones</div>
-                  <div class="analytics-bar-bg">
-                    <div class="analytics-fill" style="width:50%"></div>
-                  </div>
-                  <div class="analytics-val">1</div>
-                </div>
-              </div>
+              <div></div>
             </div>
           </div>
-
           <div class="section-row">
             <div class="card" style="flex:1">
               <div class="card-title">Profile Status Breakdown</div>
-              <div>
-                <div style="margin-bottom:10px;">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
-                    <span><span class="badge badge-green">active</span></span><span class="text3"
-                      style="font-size:11px;color:var(--text3)">2 (50%)</span>
-                  </div>
-                  <div class="progress-bar" style="height:5px">
-                    <div class="progress-fill" style="width:50%"></div>
-                  </div>
-                </div>
-                <div style="margin-bottom:10px;">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
-                    <span><span class="badge badge-yellow">optimizing</span></span><span class="text3"
-                      style="font-size:11px;color:var(--text3)">1 (25%)</span>
-                  </div>
-                  <div class="progress-bar" style="height:5px">
-                    <div class="progress-fill" style="width:25%"></div>
-                  </div>
-                </div>
-                <div style="margin-bottom:10px;">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
-                    <span><span class="badge badge-gray">paused</span></span><span class="text3"
-                      style="font-size:11px;color:var(--text3)">1 (25%)</span>
-                  </div>
-                  <div class="progress-bar" style="height:5px">
-                    <div class="progress-fill" style="width:25%"></div>
-                  </div>
-                </div>
-              </div>
+              <div></div>
             </div>
             <div class="card" style="flex:1">
               <div class="card-title">💡 Optimization Tips</div>
-              <div>
-                <div class="alert alert-blue" style="margin-bottom:8px;"><span style="font-size:15px">📈</span> 1
-                  profile(s) have fewer than 10 proposals — consider increasing bid frequency.</div>
-                <div class="alert alert-gray" style="margin-bottom:8px;"><span style="font-size:15px">⏸️</span> 1
-                  profile(s) paused — review and reactivate if ready.</div>
-                <div class="alert alert-green"><span style="font-size:15px">✅</span> Everything looks great! Keep up the
-                  momentum.</div>
-              </div>
+              <div></div>
             </div>
           </div>
-
         </div>
       </div>
       <?php include 'includes/footer.php'; ?>
@@ -417,6 +338,130 @@
   </div>
 </body>
 <script>
+  function loadData() {
+    const profiles = JSON.parse(localStorage.getItem('upwork_profiles') || '[]');
+    const bidders = JSON.parse(localStorage.getItem('upwork_bidders') || '[]');
+    const payments = JSON.parse(localStorage.getItem('upwork_profile_payments') || '[]');
+    return {
+      profiles,
+      bidders,
+      payments
+    };
+  }
+
+  function getBidderName(id) {
+    const b = bidders.find(x => x.id === id);
+    return b ? b.name : 'Unassigned';
+  }
+  const {
+    profiles,
+    bidders,
+    payments
+  } = loadData();
+  const totalProposals = profiles.reduce((sum, p) => sum + (p.proposals ? p.proposals.length : 0), 0);
+  const avgProposals = profiles.length ? (totalProposals / profiles.length).toFixed(1) : '0';
+  const monthlyPayroll = bidders.reduce((sum, b) => sum + (b.salary || 0), 0);
+  const unassigned = profiles.filter(p => !p.bidderId).length;
+  const assigned = profiles.filter(p => p.bidderId).length;
+  document.querySelector('.stat-green .stat-value').textContent = avgProposals;
+  document.querySelector('.stat-green .stat-sub').textContent = `Total: ${totalProposals}`;
+  document.querySelector('.stat-blue .stat-value').textContent = `$${monthlyPayroll.toLocaleString()}`;
+  document.querySelector('.stat-blue .stat-sub').textContent =
+    `$${(monthlyPayroll * 12).toLocaleString()} paid all-time`;
+  document.querySelector('.stat-red .stat-value').textContent = unassigned;
+  document.querySelector('.stat-red .stat-sub').textContent = `${assigned} assigned`;
+  const chartContainer = document.querySelector('.chart-bars');
+  const sorted = [...profiles]
+    .filter(p => p.proposals && p.proposals.length > 0)
+    .sort((a, b) => (b.proposals ? b.proposals.length : 0) - (a.proposals ? a.proposals.length : 0))
+    .slice(0, 5);
+  if (sorted.length) {
+    const maxCount = Math.max(...sorted.map(p => p.proposals.length));
+    chartContainer.innerHTML = sorted.map(p => {
+      const count = p.proposals.length;
+      const height = Math.max(4, Math.round((count / maxCount) * 70));
+      return `
+        <div class="chart-bar-wrap">
+          <div class="chart-bar-val">${count}</div>
+          <div class="chart-bar" style="height:${height}px"></div>
+          <div class="chart-bar-label">${p.name}</div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    chartContainer.innerHTML = `<div style="color:var(--text3);font-size:13px;padding:10px;">No proposals yet</div>`;
+  }
+  const workloadContainer = document.querySelector('.analytics-row').parentNode;
+  const workload = bidders.map(b => {
+    const assignedProfiles = profiles.filter(p => p.bidderId === b.id);
+    const total = assignedProfiles.reduce((sum, p) => sum + (p.proposals ? p.proposals.length : 0), 0);
+    return {
+      name: b.name,
+      total
+    };
+  }).sort((a, b) => b.total - a.total);
+  if (workload.length) {
+    const maxWork = Math.max(...workload.map(w => w.total), 1);
+    workloadContainer.innerHTML = workload.map(w => `
+      <div class="analytics-row">
+        <div class="analytics-label">${w.name}</div>
+        <div class="analytics-bar-bg">
+          <div class="analytics-fill" style="width:${Math.round((w.total / maxWork) * 100)}%"></div>
+        </div>
+        <div class="analytics-val">${w.total}</div>
+      </div>
+    `).join('');
+  } else {
+    workloadContainer.innerHTML =
+      `<div style="color:var(--text3);font-size:13px;padding:10px;">No bidders assigned</div>`;
+  }
+  const statusCounts = {};
+  profiles.forEach(p => {
+    const s = p.status || 'unknown';
+    statusCounts[s] = (statusCounts[s] || 0) + 1;
+  });
+  const totalProfiles = profiles.length;
+  const statusContainer = document.querySelector('.progress-bar').parentNode;
+  const statusColors = {
+    active: 'badge-green',
+    paused: 'badge-gray',
+    optimizing: 'badge-yellow',
+    new: 'badge-blue'
+  };
+  statusContainer.innerHTML = Object.entries(statusCounts).map(([status, count]) => {
+    const pct = totalProfiles ? Math.round((count / totalProfiles) * 100) : 0;
+    const badgeClass = statusColors[status] || 'badge-gray';
+    return `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+          <span><span class="badge ${badgeClass}">${status}</span></span>
+          <span class="text3" style="font-size:11px;color:var(--text3)">${count} (${pct}%)</span>
+        </div>
+        <div class="progress-bar" style="height:5px">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const tipsContainer = document.querySelector('.alert-blue').parentNode;
+  let tips = [];
+  const lowBidProfiles = profiles.filter(p => p.proposals && p.proposals.length < 10);
+  if (lowBidProfiles.length) {
+    tips.push(
+      `📈 ${lowBidProfiles.length} profile(s) have fewer than 10 proposals — consider increasing bid frequency.`);
+  }
+  const pausedProfiles = profiles.filter(p => p.status === 'paused');
+  if (pausedProfiles.length) {
+    tips.push(`⏸️ ${pausedProfiles.length} profile(s) paused — review and reactivate if ready.`);
+  }
+  if (!tips.length) {
+    tips.push('✅ Everything looks great! Keep up the momentum.');
+  }
+  tipsContainer.innerHTML = tips.map(t => `
+    <div class="alert ${tips.length === 1 && t.startsWith('✅') ? 'alert-green' : t.startsWith('📈') ? 'alert-blue' : 'alert-gray'}" style="margin-bottom:8px;">
+      <span style="font-size:15px">${t.slice(0,2)}</span> ${t.slice(3)}
+    </div>
+  `).join('');
   document.getElementById('page-title').textContent = 'Analytics';
   document.getElementById('page-bread').textContent = 'AI Voice Agent / Analytics';
 </script>

@@ -8,26 +8,26 @@
 </head>
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #1a1d27;
-    --surface2: #22263a;
-    --border: #2e3250;
-    --accent: #14a800;
-    --accentbg: rgba(20, 168, 0, 0.1);
-    --yellow: #f4c542;
-    --yellowbg: rgba(244, 197, 66, 0.1);
-    --red: #e05555;
-    --redbg: rgba(224, 85, 85, 0.1);
-    --blue: #4a9eff;
-    --bluebg: rgba(74, 158, 255, 0.1);
-    --purple: #9b59f7;
-    --purplebg: rgba(155, 89, 247, 0.1);
-    --text: #e8eaf0;
-    --text2: #8890b0;
-    --text3: #5a6080;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    --radius: 10px;
-    --sidebar-width: 210px;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: #e5e7eb;
+    --accent: #10b981;
+    --accentbg: rgba(16, 185, 129, 0.1);
+    --yellow: #f59e0b;
+    --yellowbg: rgba(245, 158, 11, 0.1);
+    --red: #ef4444;
+    --redbg: rgba(239, 68, 68, 0.1);
+    --blue: #3b82f6;
+    --bluebg: rgba(59, 130, 246, 0.1);
+    --purple: #8b5cf6;
+    --purplebg: rgba(139, 92, 246, 0.1);
+    --text: #1f2937;
+    --text2: #6b7280;
+    --text3: #9ca3af;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --sidebar-width: 220px;
   }
 
   * {
@@ -55,11 +55,10 @@
   }
 
   .content {
-    padding: 24px 20px;
+    padding: 24px 32px;
     flex: 1;
   }
 
-  /* Page Header */
   .page-header {
     display: flex;
     justify-content: space-between;
@@ -83,7 +82,7 @@
     align-items: center;
     gap: 6px;
     padding: 8px 16px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -98,7 +97,7 @@
   }
 
   .btn-primary:hover {
-    background: #1dbb00;
+    background: #059669;
   }
 
   .btn-ghost {
@@ -109,7 +108,7 @@
 
   .btn-ghost:hover {
     color: var(--text);
-    border-color: #5a6080;
+    background: #e5e7eb;
   }
 
   .btn-danger {
@@ -128,13 +127,13 @@
     font-size: 12px;
   }
 
-  /* Bidder Card */
   .bidder-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
     margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
 
   .bidder-header {
@@ -160,8 +159,8 @@
     font-size: 18px;
     font-weight: 700;
     flex-shrink: 0;
-    background: #4a3b2e;
-    color: #fff;
+    background: #e5e7eb;
+    color: #1f2937;
   }
 
   .bidder-name {
@@ -242,7 +241,6 @@
     gap: 8px;
   }
 
-  /* ===== Profile History Table inside Bidder Card ===== */
   .profile-history-wrap {
     margin-top: 16px;
     padding-top: 12px;
@@ -283,16 +281,16 @@
     border-bottom: none;
   }
 
-  /* ========== MODALS ========== */
   .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.5);
     z-index: 999;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    backdrop-filter: blur(4px);
   }
 
   .modal-overlay.open {
@@ -302,13 +300,13 @@
   .modal-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius);
     width: 100%;
     max-width: 520px;
     max-height: 90vh;
     overflow-y: auto;
     padding: 24px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   }
 
   .modal-header {
@@ -337,7 +335,6 @@
     color: var(--text);
   }
 
-  /* Form */
   .form-group {
     margin-bottom: 16px;
   }
@@ -367,6 +364,7 @@
   .form-control:focus {
     outline: none;
     border-color: var(--accent);
+    background: #fff;
   }
 
   textarea.form-control {
@@ -380,7 +378,6 @@
     gap: 14px;
   }
 
-  /* Modal Actions */
   .modal-actions {
     display: flex;
     gap: 10px;
@@ -388,7 +385,7 @@
     margin-top: 20px;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 768px) {
     .bidder-header {
       flex-direction: column;
       gap: 12px;
@@ -411,7 +408,6 @@
       <?php include 'includes/navbar.php'; ?>
       <div class="content">
         <div class="page active" id="page-bidders">
-
           <div class="page-header">
             <div>
               <div class="page-title">Bidders</div>
@@ -419,46 +415,28 @@
             </div>
             <button class="btn btn-primary" onclick="openAddBidder()">+ Add Bidder</button>
           </div>
-
-          <!-- Bidders List -->
-          <div id="bidders-list">
-            <!-- Bidders will be rendered by JavaScript -->
-          </div>
-
+          <div id="bidders-list"></div>
         </div>
       </div>
       <?php include 'includes/footer.php'; ?>
     </div>
   </div>
-
-  <!-- ============================================================ -->
-  <!-- MODAL: Add / Edit Bidder                                     -->
-  <!-- ============================================================ -->
   <div class="modal-overlay" id="modal-add-bidder">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title" id="bidder-modal-title">Add Bidder</div>
-        <button class="modal-close" onclick="closeModal('modal-add-bidder')">×</button>
+        <div class="modal-title" id="bidder-modal-title">Add Bidder</div><button class="modal-close"
+          onclick="closeModal('modal-add-bidder')">×</button>
       </div>
       <input type="hidden" id="edit-bidder-id">
-
-      <div class="form-group">
-        <label class="form-label">Full Name *</label>
-        <input type="text" class="form-control" id="f-name" placeholder="e.g. Aisha Khan">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Contact / WhatsApp</label>
-        <input type="text" class="form-control" id="f-contact" placeholder="Phone or email">
-      </div>
+      <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-control"
+          id="f-name" placeholder="e.g. Aisha Khan"></div>
+      <div class="form-group"><label class="form-label">Contact / WhatsApp</label><input type="text"
+          class="form-control" id="f-contact" placeholder="Phone or email"></div>
       <div class="form-row-2">
-        <div class="form-group">
-          <label class="form-label">Monthly Salary (USD)</label>
-          <input type="number" class="form-control" id="f-salary" placeholder="e.g. 300" min="0">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Pay Day (day of month)</label>
-          <!-- ✅ UPDATED: Dropdown (1 to 10) -->
-          <select class="form-control" id="f-payday">
+        <div class="form-group"><label class="form-label">Monthly Salary (USD)</label><input type="number"
+            class="form-control" id="f-salary" placeholder="e.g. 300" min="0"></div>
+        <div class="form-group"><label class="form-label">Pay Day (day of month)</label><select class="form-control"
+            id="f-payday">
             <option value="">Select Day</option>
             <option value="1">1st</option>
             <option value="2">2nd</option>
@@ -470,55 +448,45 @@
             <option value="8">8th</option>
             <option value="9">9th</option>
             <option value="10">10th</option>
-          </select>
-        </div>
+          </select></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Skill / Specialization</label>
-        <input type="text" class="form-control" id="f-skill" placeholder="e.g. Web Dev, Writing...">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Notes</label>
-        <textarea class="form-control" id="f-notes" placeholder="Notes about this bidder..."></textarea>
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn btn-ghost" onclick="closeModal('modal-add-bidder')">Cancel</button>
-        <button class="btn btn-primary" onclick="saveBidder()">Save Bidder</button>
-      </div>
+      <div class="form-group"><label class="form-label">Skill / Specialization</label><input type="text"
+          class="form-control" id="f-skill" placeholder="e.g. Web Dev, Writing..."></div>
+      <div class="form-group"><label class="form-label">Notes</label><textarea class="form-control" id="f-notes"
+          placeholder="Notes about this bidder..."></textarea></div>
+      <div class="modal-actions"><button class="btn btn-ghost"
+          onclick="closeModal('modal-add-bidder')">Cancel</button><button class="btn btn-primary"
+          onclick="saveBidder()">Save Bidder</button></div>
     </div>
   </div>
-
 </body>
-
 <script>
-  /* ============================================================
-   * LOCAL STORAGE LOAD & SAVE (BIDDERS & PROFILES)
-   * ============================================================ */
+  function initBidders() {
+    if (!localStorage.getItem('upwork_bidders')) {
+      const defaultBidders = [{
+        id: 'b1',
+        name: 'Haris',
+        contact: 'Haris@yopmail.com',
+        salary: 50000,
+        payDay: 10,
+        skill: 'Bidder',
+        notes: 'Test',
+        createdAt: 'Jul 29, 2026',
+        updatedAt: 'Jul 29, 2026'
+      }];
+      localStorage.setItem('upwork_bidders', JSON.stringify(defaultBidders));
+    }
+  }
+  initBidders();
+
   function loadBidders() {
     const stored = localStorage.getItem('upwork_bidders');
-    if (stored) {
-      return JSON.parse(stored);
-    }
-    return [{
-      id: 'b1',
-      name: 'Haris',
-      contact: 'Haris@yopmail.com',
-      salary: 50000,
-      payDay: 10,
-      skill: 'Bidder',
-      notes: 'Test',
-      createdAt: 'Jul 29, 2026',
-      updatedAt: 'Jul 29, 2026'
-    }];
+    return stored ? JSON.parse(stored) : [];
   }
 
   function loadProfiles() {
     const stored = localStorage.getItem('upwork_profiles');
-    if (stored) {
-      return JSON.parse(stored);
-    }
-    return []; // Fallback if no profiles in storage
+    return stored ? JSON.parse(stored) : [];
   }
   let bidders = loadBidders();
   let profiles = loadProfiles();
@@ -526,9 +494,7 @@
   function saveBiddersToStorage() {
     localStorage.setItem('upwork_bidders', JSON.stringify(bidders));
   }
-  /* ============================================================
-   * DOM HELPERS & RENDER
-   * ============================================================ */
+
   function closeModal(id) {
     document.getElementById(id).classList.remove('open');
   }
@@ -560,17 +526,13 @@
       return;
     }
     container.innerHTML = bidders.map(b => {
-      // Find profiles assigned to this bidder (matching by bidderId)
       const assignedProfiles = profiles.filter(p => p.bidderId === b.id);
       return `
       <div class="bidder-card">
         <div class="bidder-header">
           <div class="bidder-info">
             <div class="bidder-avatar">${b.name.charAt(0).toUpperCase()}</div>
-            <div>
-              <div class="bidder-name">${b.name}</div>
-              <div class="bidder-email">${b.contact || '—'}</div>
-            </div>
+            <div><div class="bidder-name">${b.name}</div><div class="bidder-email">${b.contact || '—'}</div></div>
             <div style="display:flex;gap:6px;margin-left:6px;align-items:center;flex-wrap:wrap;">
               <span class="badge badge-blue">${b.skill || 'Bidder'}</span>
               <span class="badge badge-green">✓ Paid this month</span>
@@ -581,59 +543,28 @@
             <button class="btn btn-danger btn-sm" onclick="deleteBidder('${b.id}')">🗑️</button>
           </div>
         </div>
-
         <div class="bidder-stats">
-          <div class="stat-item">
-            <span class="stat-label">Salary</span>
-            <span class="stat-value green">${b.salary.toLocaleString()}/mo</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Pay Day</span>
-            <span class="stat-value white">${b.payDay ? getOrdinal(b.payDay) : '—'}</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Profiles</span>
-            <span class="stat-value white">${assignedProfiles.length}</span>
-          </div>
+          <div class="stat-item"><span class="stat-label">Salary</span><span class="stat-value green">${b.salary.toLocaleString()}/mo</span></div>
+          <div class="stat-item"><span class="stat-label">Pay Day</span><span class="stat-value white">${b.payDay ? getOrdinal(b.payDay) : '—'}</span></div>
+          <div class="stat-item"><span class="stat-label">Profiles</span><span class="stat-value white">${assignedProfiles.length}</span></div>
         </div>
-
         ${b.notes ? `<div class="bidder-notes">${b.notes}</div>` : ''}
-
-        <!-- ✅ Profile History Table (Inside Card) -->
         <div class="profile-history-wrap">
           <div class="history-label">Assigned Profiles History</div>
           ${assignedProfiles.length > 0 ? `
           <table class="history-table-inline">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Niche</th>
-                <th>Profile Name</th>
-                <th>Start Date</th>
-              </tr>
-            </thead>
+            <thead><tr><th>#</th><th>Niche</th><th>Profile Name</th><th>Start Date</th></tr></thead>
             <tbody>
-              ${assignedProfiles.map((p, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td>${p.niche}</td>
-                  <td>${p.name}</td>
-                  <td>${p.startDate || p.createdAt || '—'}</td>
-                </tr>
-              `).join('')}
+              ${assignedProfiles.map((p, idx) => `<tr><td>${idx + 1}</td><td>${p.niche}</td><td>${p.name}</td><td>${p.startDate || p.createdAt || '—'}</td></tr>`).join('')}
             </tbody>
           </table>
-          ` : `
-          <div style="color:var(--text3); font-size:12px; padding:6px 0;">No profiles assigned yet.</div>
-          `}
+          ` : `<div style="color:var(--text3); font-size:12px; padding:6px 0;">No profiles assigned yet.</div>`}
         </div>
       </div>
       `;
     }).join('');
   }
-  /* ============================================================
-   * CRUD OPERATIONS
-   * ============================================================ */
+
   function openAddBidder() {
     document.getElementById('edit-bidder-id').value = '';
     document.getElementById('bidder-modal-title').textContent = 'Add Bidder';
@@ -706,9 +637,6 @@
     saveBiddersToStorage();
     renderBidders();
   }
-  /* ============================================================
-   * INIT
-   * ============================================================ */
   document.getElementById('page-title').textContent = 'Bidders';
   document.getElementById('page-bread').textContent = 'System / Bidders';
   renderBidders();
