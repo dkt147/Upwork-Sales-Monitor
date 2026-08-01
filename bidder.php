@@ -463,6 +463,7 @@
 <script>
   <?php require_once __DIR__ . '/includes/excel_data.php'; ?>
   const excelData = <?php echo json_encode(getDashboardExcelData(), JSON_UNESCAPED_UNICODE); ?>;
+
   function initBidders() {
     if (!localStorage.getItem('upwork_bidders')) {
       const defaultBidders = (excelData.bidders && excelData.bidders.length > 0 ? excelData.bidders : [{
@@ -478,6 +479,14 @@
       }]);
       localStorage.setItem('upwork_bidders', JSON.stringify(defaultBidders));
     }
+    // Ensure newest first by sorting descending on numeric ID part
+    const raw = JSON.parse(localStorage.getItem('upwork_bidders') || '[]');
+    raw.sort((a, b) => {
+      const numA = parseInt(a.id.replace('b', '')) || 0;
+      const numB = parseInt(b.id.replace('b', '')) || 0;
+      return numB - numA;
+    });
+    localStorage.setItem('upwork_bidders', JSON.stringify(raw));
   }
   initBidders();
 
@@ -560,6 +569,7 @@
           <div class="stat-item"><span class="stat-label">Salary</span><span class="stat-value green">${b.salary.toLocaleString()}/mo</span></div>
           <div class="stat-item"><span class="stat-label">Pay Day</span><span class="stat-value white">${b.payDay ? getOrdinal(b.payDay) : '—'}</span></div>
           <div class="stat-item"><span class="stat-label">Profiles</span><span class="stat-value white">${assignedProfiles.length}</span></div>
+          <div class="stat-item"><span class="stat-label">Created</span><span class="stat-value white">${b.createdAt || '—'}</span></div>
         </div>
         ${b.notes ? `<div class="bidder-notes">${b.notes}</div>` : ''}
         <div class="profile-history-wrap">
@@ -637,7 +647,7 @@
     } else {
       data.id = 'b' + Date.now();
       data.createdAt = dateNow;
-      bidders.push(data);
+      bidders.unshift(data);   // New bidder at the top
     }
     saveBiddersToStorage();
     closeModal('modal-add-bidder');

@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <style>
   :root {
@@ -78,6 +77,13 @@
     justify-content: space-between;
   }
 
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 14px;
+  }
+
   .badge {
     display: inline-flex;
     padding: 4px 10px;
@@ -91,149 +97,301 @@
     color: var(--accent);
   }
 
-  .badge-yellow {
-    background: #fef3c7;
-    color: #d97706;
+  .badge-blue {
+    background: var(--bluebg);
+    color: var(--blue);
   }
 
-  .badge-red {
-    background: #fee2e2;
-    color: #dc2626;
+  .badge-purple {
+    background: var(--purplebg);
+    color: var(--purple);
   }
 
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 20px;
+  .badge-gray {
+    background: var(--surface2);
+    color: var(--text2);
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-
-  .balance-card {
-    background: #0f172a;
-    color: white;
-    border: none;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .balance-card .label {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-bottom: 4px;
-  }
-
-  .balance-card .amount {
-    font-size: 28px;
-    font-weight: 700;
-  }
-
-  .credit-card {
-    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 16px;
-    color: white;
+  /* ---- Top control bar: role switcher + date filter ---- */
+  .control-bar {
     display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
     justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
     align-items: flex-end;
   }
 
-  .credit-card .card-name {
+  .control-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-field label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .control-field select,
+  .control-field input[type="date"] {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    min-width: 150px;
+  }
+
+  .control-field select:focus,
+  .control-field input[type="date"]:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
     font-weight: 600;
-    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    white-space: nowrap;
   }
 
-  .credit-card .card-num {
-    font-size: 12px;
-    opacity: 0.8;
-    letter-spacing: 1px;
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
   }
 
-  .goals-wrap {
+  .btn-primary:hover {
+    background: #059669;
+  }
+
+  .btn-ghost {
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text);
+    background: #e5e7eb;
+  }
+
+  /* ---- Profile count cards (matches profile.php / bidder.php card language) ---- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .profile-card-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
   }
 
-  .gauge-svg {
-    width: 100px;
-    height: 100px;
-    position: relative;
+  .profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: #e5e7eb;
+    color: #1f2937;
   }
 
-  .gauge-svg svg {
-    transform: rotate(-90deg);
+  .profile-card-name-wrap {
+    flex: 1;
+    min-width: 0;
   }
 
-  .gauge-bg {
-    fill: none;
-    stroke: #e2e8f0;
-    stroke-width: 10;
-  }
-
-  .gauge-progress {
-    fill: none;
-    stroke: #10b981;
-    stroke-width: 10;
-    stroke-linecap: round;
-    stroke-dasharray: 251.2;
-    stroke-dashoffset: 125.6;
-    transition: stroke-dashoffset 1s ease;
-  }
-
-  .gauge-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-  }
-
-  .gauge-text strong {
-    display: block;
-    font-size: 18px;
+  .profile-name {
+    font-size: 16px;
     font-weight: 700;
   }
 
-  .gauge-text span {
-    font-size: 11px;
+  .profile-card-niche {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 1px;
+  }
+
+  .profile-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .profile-meta-item {
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  .profile-meta-item strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+    color: var(--text);
+  }
+
+  .profile-meta-item strong.green {
+    color: var(--accent);
+  }
+
+  .profile-meta-item strong.yellow {
+    color: var(--yellow);
+  }
+
+  .profile-meta-item strong.purple {
+    color: var(--purple);
+  }
+
+  .profile-card-bidder {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 10px;
+  }
+
+  .profile-card-bidder strong {
+    color: var(--text);
+  }
+
+  .empty-msg {
     color: var(--text3);
+    text-align: center;
+    padding: 30px;
+    grid-column: 1/-1;
   }
 
-  .payment-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 0;
+  .filter-active-note {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 1024px) {
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---- Leaderboard tables ---- */
+  .leaderboard-table-wrap {
+    overflow-x: auto;
+  }
+
+  .leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .leaderboard-table th {
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--text2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .leaderboard-table th:hover {
+    color: var(--text);
+  }
+
+  .leaderboard-table th .sort-arrow {
+    font-size: 10px;
+    margin-left: 4px;
+    opacity: 0.4;
+  }
+
+  .leaderboard-table th.sorted .sort-arrow {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  .leaderboard-table td {
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
+    color: var(--text);
   }
 
-  .payment-item:last-child {
+  .leaderboard-table tr:last-child td {
     border-bottom: none;
   }
 
-  .payment-item .p-info {
+  .rank-cell {
+    font-weight: 700;
+    color: var(--text3);
+    width: 36px;
+  }
+
+  .rank-cell.top1 { color: #f59e0b; }
+  .rank-cell.top2 { color: #9ca3af; }
+  .rank-cell.top3 { color: #b45309; }
+
+  .name-cell {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-weight: 600;
   }
 
-  .payment-item .p-avatar {
-    width: 32px;
-    height: 32px;
+  .mini-avatar {
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: var(--accentbg);
     color: var(--accent);
@@ -242,80 +400,13 @@
     justify-content: center;
     font-size: 12px;
     font-weight: 700;
-  }
-
-  .payment-item .p-name {
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .payment-item .p-date {
-    font-size: 11px;
-    color: var(--text3);
-  }
-
-  .payment-item .p-amount {
-    font-size: 14px;
-    font-weight: 700;
-    color: #dc2626;
-  }
-
-  .trans-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .trans-item:last-child {
-    border-bottom: none;
-  }
-
-  .trans-item .t-info {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .trans-item .t-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #f3f4f6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-
-  .trans-item .t-name {
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .trans-item .t-desc {
-    font-size: 12px;
-    color: var(--text3);
-  }
-
-  @media (max-width: 1024px) {
-    .grid-3 {
-      grid-template-columns: 1fr;
-    }
-
-    .grid-2 {
-      grid-template-columns: 1fr;
-    }
-
-    .grid-4 {
-      grid-template-columns: 1fr 1fr;
-    }
+    flex-shrink: 0;
   }
 
   @media (max-width: 768px) {
-    .grid-4 {
-      grid-template-columns: 1fr;
+    .control-bar {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 </style>
@@ -326,306 +417,415 @@
     <div class="main">
       <?php include 'includes/navbar.php'; ?>
       <div class="content">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:16px; gap:10px;">
-          <label style="font-size:13px; color:var(--text2); font-weight:600;">Filter:</label>
-          <select id="dashboard-bidder-filter"
-            style="padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); outline:none;">
-            <option value="all">All Team</option>
-          </select>
-        </div>
-        <div class="grid-3">
-          <div class="card balance-card">
-            <div class="label">Total Revenue (Closed Deals)</div>
-            <div class="amount" id="total-revenue">$0</div>
-            <div class="credit-card">
-              <div>
-                <div class="card-name">SalesPro Platinum</div>
-                <div class="card-num">**** **** **** 2598</div>
-              </div>
-              <div
-                style="background: #fbbf24; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fcd34d;">
-              </div>
+
+        <!-- Role switcher + Date filter -->
+        <div class="control-bar">
+          <div class="control-group">
+            <div class="control-field">
+              <label>Logged in as</label>
+              <select id="role-select">
+                <option value="admin">👑 Admin</option>
+                <option value="sales">🧑 Sales Person</option>
+              </select>
+            </div>
+            <div class="control-field" id="sales-person-field" style="display:none;">
+              <label>Select Your Name</label>
+              <select id="sales-person-select"></select>
             </div>
           </div>
-          <div class="card">
-            <div class="card-title">Monthly Target <span
-                style="font-weight:400; font-size:12px; color:#9ca3af;">$20,000</span></div>
-            <div class="goals-wrap">
-              <div class="gauge-svg">
-                <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" class="gauge-bg" />
-                  <circle cx="50" cy="50" r="40" class="gauge-progress" />
-                </svg>
-                <div class="gauge-text"><strong id="current-revenue">$0</strong><span>of $20k achieved</span></div>
-              </div>
-              <div style="text-align:right; font-size:12px;">
-                <div style="color:#10b981; font-weight:600; font-size:20px;">0%</div>
-                <div style="color:var(--text3);">Target Achieved</div>
-              </div>
+          <div class="control-group">
+            <div class="control-field">
+              <label>From Date</label>
+              <input type="date" id="filter-date-from">
             </div>
-          </div>
-          <div class="card">
-            <div class="card-title">Upcoming Payments</div>
-            <div id="upcoming-list">
-              <div style="color:var(--text3); font-size:13px; padding:20px 0; text-align:center;">No pending payments 🎉
-              </div>
+            <div class="control-field">
+              <label>To Date</label>
+              <input type="date" id="filter-date-to">
             </div>
+            <button class="btn btn-primary" onclick="applyFilters()">Apply Filter</button>
+            <button class="btn btn-ghost" onclick="resetFilters()">Reset</button>
           </div>
         </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">Recent Proposals</div>
-            <div id="recent-transactions">
-              <div style="color:var(--text3); font-size:13px; padding:20px 0; text-align:center;">No recent proposals
-                logged.</div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-title">Weekly Comparison</div>
-            <div style="height: 200px; width:100%;"><canvas id="weeklyChart"></canvas></div>
-          </div>
-        </div>
-        <div class="grid-4">
-          <div class="card" style="text-align:center;">
-            <div style="font-size:24px; font-weight:700; color:#10b981;" id="total-proposals">0</div>
-            <div style="font-size:12px; color:var(--text3); margin-top:4px;">Total Proposals</div>
-          </div>
-          <div class="card" style="text-align:center;">
-            <div style="font-size:24px; font-weight:700; color:#3b82f6;" id="active-profiles">0</div>
-            <div style="font-size:12px; color:var(--text3); margin-top:4px;">Active Profiles</div>
-          </div>
-          <div class="card" style="text-align:center;">
-            <div style="font-size:24px; font-weight:700; color:#8b5cf6;" id="team-size">0</div>
-            <div style="font-size:12px; color:var(--text3); margin-top:4px;">Sales Reps</div>
-          </div>
-          <div class="card" style="text-align:center;">
-            <div style="font-size:24px; font-weight:700; color:#ef4444;" id="pending-payments">0</div>
-            <div style="font-size:12px; color:var(--text3); margin-top:4px;">Pending Payments</div>
+
+        <!-- Profile count cards -->
+        <div class="section-title">Profile Performance</div>
+        <div class="filter-active-note" id="filter-active-note" style="display:none;"></div>
+        <div class="stats-grid" id="profile-stats-grid"></div>
+
+        <!-- Sales Person Leaderboard -->
+        <div class="section-title">🏆 Sales Person Leaderboard</div>
+        <div class="card">
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table" id="sales-leaderboard-table">
+              <thead>
+                <tr>
+                  <th style="cursor:default;"></th>
+                  <th data-sort="name">Name of Sales Person <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="total">Total Proposals <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="viewed">Viewed Proposals <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="interviewed">Interviewed <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="closed">Closed <span class="sort-arrow">▲▼</span></th>
+                </tr>
+              </thead>
+              <tbody id="sales-leaderboard-body"></tbody>
+            </table>
           </div>
         </div>
+
+        <!-- Niche Leaderboard -->
+        <div class="section-title">📊 Niche Leaderboard</div>
+        <div class="card">
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table" id="niche-leaderboard-table">
+              <thead>
+                <tr>
+                  <th style="cursor:default;"></th>
+                  <th data-sort="name">Niche <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="total">Total Proposals <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="viewed">Viewed Proposals <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="interviewed">Interviewed <span class="sort-arrow">▲▼</span></th>
+                  <th data-sort="closed">Closed <span class="sort-arrow">▲▼</span></th>
+                </tr>
+              </thead>
+              <tbody id="niche-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
       <?php include 'includes/footer.php'; ?>
     </div>
   </div>
 </body>
 <script>
-  document.getElementById('page-title').textContent = 'Dashboard';
-  document.getElementById('page-bread').textContent = 'Home / Dashboard';
+  const navPageTitle = document.getElementById('page-title');
+  if (navPageTitle) navPageTitle.textContent = 'Dashboard';
+  const navPageBread = document.getElementById('page-bread');
+  if (navPageBread) navPageBread.textContent = 'Home / Dashboard';
 
-  function initDefaultData() {
-    if (!localStorage.getItem('upwork_profiles')) {
-      const defaultProfiles = [{
-        id: 'p1',
-        name: 'Daniyal',
-        niche: 'Bidder',
-        bidderId: '',
-        startDate: '2026-07-29',
-        dealAmount: 5000,
-        paymentDate: '2026-07-30',
-        dueDate: '2026-08-15',
-        status: 'active',
-        url: 'google.com',
-        notes: 'test',
-        createdAt: 'Jul 29, 2026',
-        updatedAt: 'Jul 29, 2026',
-        proposals: [{
-            id: 'pr1',
-            date: '2026-07-29',
-            link: 'https://upwork.com/job1',
-            status: 'submitted',
-            paymentType: 'fixed',
-            amount: 500,
-            hours: 0
-          },
-          {
-            id: 'pr2',
-            date: '2026-07-28',
-            link: 'https://upwork.com/job2',
-            status: 'interviewed',
-            paymentType: 'hourly',
-            amount: 50,
-            hours: 40
-          }
-        ]
-      }];
-      localStorage.setItem('upwork_profiles', JSON.stringify(defaultProfiles));
-    }
-    if (!localStorage.getItem('upwork_bidders')) {
-      const defaultBidders = [{
-        id: 'b1',
-        name: 'Haris',
-        contact: 'Haris@yopmail.com',
-        salary: 50000,
-        payDay: 10,
-        skill: 'Bidder',
-        notes: 'Test',
-        createdAt: 'Jul 29, 2026',
-        updatedAt: 'Jul 29, 2026'
-      }];
-      localStorage.setItem('upwork_bidders', JSON.stringify(defaultBidders));
-    }
-    if (!localStorage.getItem('upwork_profile_payments')) {
-      const defaultPayments = [{
-        id: 'pay1',
-        profileId: 'p1',
-        amount: 5000,
-        month: '2026-07',
-        dueDate: '2026-07-15',
-        paidDate: '2026-07-15',
-        status: 'paid',
-        notes: ''
-      }];
-      localStorage.setItem('upwork_profile_payments', JSON.stringify(defaultPayments));
-    }
-  }
-  initDefaultData();
+  // ------------------------------------------------------------------
+  // Data
+  // ------------------------------------------------------------------
   let profiles = JSON.parse(localStorage.getItem('upwork_profiles') || '[]');
   let bidders = JSON.parse(localStorage.getItem('upwork_bidders') || '[]');
-  let payments = JSON.parse(localStorage.getItem('upwork_profile_payments') || '[]');
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const thisMonth = todayStr.slice(0, 7);
+
+  // ------------------------------------------------------------------
+  // Role (simple login simulation, stored in localStorage)
+  // ------------------------------------------------------------------
+  const roleSelect = document.getElementById('role-select');
+  const salesPersonField = document.getElementById('sales-person-field');
+  const salesPersonSelect = document.getElementById('sales-person-select');
+
+  function initRoleControls() {
+    salesPersonSelect.innerHTML = bidders.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+
+    const savedRole = localStorage.getItem('dash_role') || 'admin';
+    const savedBidderId = localStorage.getItem('dash_bidder_id') || (bidders[0] ? bidders[0].id : '');
+
+    roleSelect.value = savedRole;
+    if (savedBidderId) salesPersonSelect.value = savedBidderId;
+    salesPersonField.style.display = savedRole === 'sales' ? 'flex' : 'none';
+  }
+
+  roleSelect.addEventListener('change', function() {
+    localStorage.setItem('dash_role', this.value);
+    salesPersonField.style.display = this.value === 'sales' ? 'flex' : 'none';
+    if (this.value === 'sales' && !localStorage.getItem('dash_bidder_id') && bidders[0]) {
+      localStorage.setItem('dash_bidder_id', bidders[0].id);
+      salesPersonSelect.value = bidders[0].id;
+    }
+    renderDashboard();
+  });
+
+  salesPersonSelect.addEventListener('change', function() {
+    localStorage.setItem('dash_bidder_id', this.value);
+    renderDashboard();
+  });
+
+  function getCurrentRole() {
+    return localStorage.getItem('dash_role') || 'admin';
+  }
+
+  function getCurrentBidderId() {
+    return localStorage.getItem('dash_bidder_id') || '';
+  }
+
+  // ------------------------------------------------------------------
+  // Date filter
+  // ------------------------------------------------------------------
+  let filterFrom = '';
+  let filterTo = '';
+
+  function applyFilters() {
+    filterFrom = document.getElementById('filter-date-from').value;
+    filterTo = document.getElementById('filter-date-to').value;
+    updateFilterNote();
+    renderDashboard();
+  }
+
+  function resetFilters() {
+    document.getElementById('filter-date-from').value = '';
+    document.getElementById('filter-date-to').value = '';
+    filterFrom = '';
+    filterTo = '';
+    updateFilterNote();
+    renderDashboard();
+  }
+
+  function updateFilterNote() {
+    const note = document.getElementById('filter-active-note');
+    if (filterFrom || filterTo) {
+      note.style.display = 'block';
+      note.textContent = `📅 Showing data from ${filterFrom || 'the beginning'} to ${filterTo || 'today'}`;
+    } else {
+      note.style.display = 'none';
+    }
+  }
+
+  // Auto-apply as soon as either date is changed — no need to click "Apply Filter"
+  document.getElementById('filter-date-from').addEventListener('change', applyFilters);
+  document.getElementById('filter-date-to').addEventListener('change', applyFilters);
+
+  function isWithinDateRange(dateStr) {
+    if (!dateStr) return false;
+    if (filterFrom && dateStr < filterFrom) return false;
+    if (filterTo && dateStr > filterTo) return false;
+    return true;
+  }
+
+  function getFilteredProposals(profile) {
+    const list = profile.proposals || [];
+    if (!filterFrom && !filterTo) return list;
+    return list.filter(pr => isWithinDateRange(pr.date));
+  }
+
+  // ------------------------------------------------------------------
+  // Helpers
+  // ------------------------------------------------------------------
+  function countByStatus(proposalsList, status) {
+    return proposalsList.filter(pr => pr.status === status).length;
+  }
 
   function getBidderName(id) {
     const b = bidders.find(x => x.id === id);
     return b ? b.name : 'Unassigned';
   }
 
-  function renderDashboard(filterId = 'all') {
-    let filteredProfiles = filterId === 'all' ? profiles : profiles.filter(p => p.bidderId === filterId);
-    let totalRevenue = 0;
-    let recentProps = [];
-    filteredProfiles.forEach(p => {
-      if (p.proposals) {
-        p.proposals.forEach(pr => {
-          if (pr.status === 'closed' || pr.status === 'Closed (Won)') {
-            if (pr.paymentType === 'fixed') totalRevenue += (pr.amount || 0);
-            else if (pr.paymentType === 'hourly') totalRevenue += ((pr.amount || 0) * (pr.hours || 0));
-          }
-          recentProps.push({
-            profile: p.name,
-            date: pr.date || '2026-01-01',
-            status: pr.status,
-            type: pr.paymentType,
-            amount: pr.amount
-          });
-        });
-      }
-    });
-    recentProps.sort((a, b) => new Date(b.date) - new Date(a.date));
-    const totalProps = filteredProfiles.reduce((sum, p) => sum + (p.proposals ? p.proposals.length : 0), 0);
-    document.getElementById('total-revenue').textContent = '$' + totalRevenue.toLocaleString();
-    document.getElementById('current-revenue').textContent = '$' + totalRevenue.toLocaleString();
-    const target = 20000;
-    const perc = Math.min((totalRevenue / target) * 100, 100);
-    document.querySelector('.gauge-progress').style.strokeDashoffset = 251.2 - (251.2 * perc / 100);
-    document.querySelector('.gauge-text span').textContent = `of $${target.toLocaleString()} achieved`;
-    const pendingBidders = bidders.filter(b => {
-      const assigned = profiles.filter(p => p.bidderId === b.id);
-      const hasPayment = assigned.some(p => payments.find(pay => pay.profileId === p.id && pay.month ===
-      thisMonth));
-      return assigned.length > 0 && !hasPayment;
-    });
-    const upcomingList = document.getElementById('upcoming-list');
-    if (pendingBidders.length === 0) {
-      upcomingList.innerHTML =
-        '<div style="color:var(--text3); font-size:13px; padding:20px 0; text-align:center;">No pending payments 🎉</div>';
-    } else {
-      upcomingList.innerHTML = pendingBidders.slice(0, 3).map(b => `
-        <div class="payment-item">
-          <div class="p-info">
-            <div class="p-avatar">${b.name.charAt(0)}</div>
-            <div><div class="p-name">${b.name}</div><div class="p-date">Due this month</div></div>
-          </div>
-          <div class="p-amount">$${b.salary || 0}</div>
-        </div>
-      `).join('');
+  // ------------------------------------------------------------------
+  // Profile count cards
+  // ------------------------------------------------------------------
+  function renderProfileStats() {
+    const grid = document.getElementById('profile-stats-grid');
+    const role = getCurrentRole();
+    const currentBidderId = getCurrentBidderId();
+
+    let scopedProfiles = profiles;
+    if (role === 'sales') {
+      scopedProfiles = profiles.filter(p => p.bidderId === currentBidderId);
     }
-    const transContainer = document.getElementById('recent-transactions');
-    if (recentProps.length === 0) {
-      transContainer.innerHTML =
-        '<div style="color:var(--text3); font-size:13px; padding:20px 0; text-align:center;">No recent proposals logged.</div>';
-    } else {
-      transContainer.innerHTML = recentProps.slice(0, 3).map(t => `
-        <div class="trans-item">
-          <div class="t-info">
-            <div class="t-icon">📄</div>
-            <div><div class="t-name">${t.profile}</div><div class="t-desc">${t.date} · ${t.status} ${t.type ? '· '+t.type : ''}</div></div>
-          </div>
-          <div><span class="badge badge-green">${t.status}</span></div>
-        </div>
-      `).join('');
+
+    if (scopedProfiles.length === 0) {
+      grid.innerHTML = '<div class="empty-msg">No profiles to show.</div>';
+      return;
     }
-    document.getElementById('total-proposals').textContent = totalProps;
-    document.getElementById('active-profiles').textContent = filteredProfiles.filter(p => p.status === 'active').length;
-    document.getElementById('team-size').textContent = bidders.length;
-    document.getElementById('pending-payments').textContent = pendingBidders.length;
-    const weeks = [];
-    const weekData = [];
-    const today = new Date();
-    for (let i = 4; i >= 0; i--) {
-      let d = new Date(today);
-      d.setDate(d.getDate() - (i * 7));
-      let weekNum = d.toISOString().slice(0, 10);
-      weeks.push(`W${i+1}`);
-      let count = 0;
-      filteredProfiles.forEach(p => {
-        if (p.proposals) {
-          p.proposals.forEach(pr => {
-            if (pr.date && pr.date >= weekNum && pr.date < new Date(d.getTime() + 7 * 86400000).toISOString()
-              .slice(0, 10)) count++;
-          });
-        }
+
+    grid.innerHTML = scopedProfiles.map(p => {
+      const filteredProposals = getFilteredProposals(p);
+      const total = filteredProposals.length;
+      const viewed = countByStatus(filteredProposals, 'viewed');
+      const interviewed = countByStatus(filteredProposals, 'interviewed');
+      const closed = countByStatus(filteredProposals, 'closed');
+      const statusBadgeClass = p.status === 'active' ? 'badge-green' : p.status === 'paused' ? 'badge-gray' : 'badge-blue';
+      return `
+        <div class="profile-card">
+          <div class="profile-card-top">
+            <div class="profile-avatar">${p.name.charAt(0).toUpperCase()}</div>
+            <div class="profile-card-name-wrap">
+              <div class="profile-name">${p.name}</div>
+              <div class="profile-card-niche">${p.niche || '—'}</div>
+            </div>
+            <span class="badge ${statusBadgeClass}">${p.status || '—'}</span>
+          </div>
+          <div class="profile-meta-grid">
+            <div class="profile-meta-item">Total Proposals<strong class="green">${total}</strong></div>
+            <div class="profile-meta-item">Viewed<strong class="yellow">${viewed}</strong></div>
+            <div class="profile-meta-item">Interviewed<strong class="purple">${interviewed}</strong></div>
+            <div class="profile-meta-item">Closed<strong class="green">${closed}</strong></div>
+          </div>
+          <div class="profile-card-bidder">Assigned to <strong>${getBidderName(p.bidderId)}</strong></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ------------------------------------------------------------------
+  // Sales Person Leaderboard
+  // ------------------------------------------------------------------
+  let salesSortKey = 'total';
+  let salesSortDir = 'desc';
+
+  function buildSalesLeaderboardRows() {
+    return bidders.map(b => {
+      const assignedProfiles = profiles.filter(p => p.bidderId === b.id);
+      let allProposals = [];
+      assignedProfiles.forEach(p => {
+        allProposals = allProposals.concat(getFilteredProposals(p));
       });
-      weekData.push(count);
+      return {
+        id: b.id,
+        name: b.name,
+        total: allProposals.length,
+        viewed: countByStatus(allProposals, 'viewed'),
+        interviewed: countByStatus(allProposals, 'interviewed'),
+        closed: countByStatus(allProposals, 'closed')
+      };
+    });
+  }
+
+  function renderSalesLeaderboard() {
+    let rows = buildSalesLeaderboardRows();
+    rows = sortRows(rows, salesSortKey, salesSortDir);
+    const tbody = document.getElementById('sales-leaderboard-body');
+
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:20px;">No sales persons added yet.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td class="rank-cell ${idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : ''}">#${idx + 1}</td>
+          <td>
+            <div class="name-cell">
+              <div class="mini-avatar">${r.name.charAt(0).toUpperCase()}</div>
+              ${r.name}
+            </div>
+          </td>
+          <td>${r.total}</td>
+          <td>${r.viewed}</td>
+          <td>${r.interviewed}</td>
+          <td>${r.closed}</td>
+        </tr>
+      `).join('');
     }
-    const ctx = document.getElementById('weeklyChart').getContext('2d');
-    new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: weeks,
-        datasets: [{
-          label: 'Proposals',
-          data: weekData,
-          backgroundColor: '#10b981',
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            display: false
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: {
-              stepSize: 1
-            },
-            grid: {
-              color: '#e5e7eb'
-            }
-          },
-          x: {
-            grid: {
-              display: false
-            }
-          }
-        }
+
+    updateSortIndicators('sales-leaderboard-table', salesSortKey, salesSortDir);
+  }
+
+  // ------------------------------------------------------------------
+  // Niche Leaderboard
+  // ------------------------------------------------------------------
+  let nicheSortKey = 'total';
+  let nicheSortDir = 'desc';
+
+  function buildNicheLeaderboardRows() {
+    const nicheMap = {};
+    profiles.forEach(p => {
+      const nicheName = p.niche && p.niche.trim() ? p.niche.trim() : 'Uncategorized';
+      if (!nicheMap[nicheName]) nicheMap[nicheName] = [];
+      nicheMap[nicheName] = nicheMap[nicheName].concat(getFilteredProposals(p));
+    });
+    return Object.keys(nicheMap).map(nicheName => {
+      const allProposals = nicheMap[nicheName];
+      return {
+        name: nicheName,
+        total: allProposals.length,
+        viewed: countByStatus(allProposals, 'viewed'),
+        interviewed: countByStatus(allProposals, 'interviewed'),
+        closed: countByStatus(allProposals, 'closed')
+      };
+    });
+  }
+
+  function renderNicheLeaderboard() {
+    let rows = buildNicheLeaderboardRows();
+    rows = sortRows(rows, nicheSortKey, nicheSortDir);
+    const tbody = document.getElementById('niche-leaderboard-body');
+
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:20px;">No niches to show.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td class="rank-cell ${idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : ''}">#${idx + 1}</td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.total}</td>
+          <td>${r.viewed}</td>
+          <td>${r.interviewed}</td>
+          <td>${r.closed}</td>
+        </tr>
+      `).join('');
+    }
+
+    updateSortIndicators('niche-leaderboard-table', nicheSortKey, nicheSortDir);
+  }
+
+  // ------------------------------------------------------------------
+  // Shared sorting helpers
+  // ------------------------------------------------------------------
+  function sortRows(rows, key, dir) {
+    const sorted = [...rows].sort((a, b) => {
+      let valA = a[key];
+      let valB = b[key];
+      if (typeof valA === 'string') {
+        valA = valA.toLowerCase();
+        valB = valB.toLowerCase();
+        return dir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+      }
+      return dir === 'asc' ? valA - valB : valB - valA;
+    });
+    return sorted;
+  }
+
+  function updateSortIndicators(tableId, sortKey, sortDir) {
+    const table = document.getElementById(tableId);
+    table.querySelectorAll('th[data-sort]').forEach(th => {
+      th.classList.remove('sorted');
+      const arrow = th.querySelector('.sort-arrow');
+      if (th.dataset.sort === sortKey) {
+        th.classList.add('sorted');
+        arrow.textContent = sortDir === 'asc' ? '▲' : '▼';
+      } else {
+        arrow.textContent = '▲▼';
       }
     });
   }
-  const sel = document.getElementById('dashboard-bidder-filter');
-  sel.innerHTML = '<option value="all">📊 All Team</option>';
-  bidders.forEach(b => {
-    sel.innerHTML += `<option value="${b.id}">👤 ${b.name}</option>`;
+
+  document.getElementById('sales-leaderboard-table').querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', function() {
+      const key = this.dataset.sort;
+      if (salesSortKey === key) {
+        salesSortDir = salesSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        salesSortKey = key;
+        salesSortDir = 'desc';
+      }
+      renderSalesLeaderboard();
+    });
   });
-  sel.addEventListener('change', function() {
-    renderDashboard(this.value);
+
+  document.getElementById('niche-leaderboard-table').querySelectorAll('th[data-sort]').forEach(th => {
+    th.addEventListener('click', function() {
+      const key = this.dataset.sort;
+      if (nicheSortKey === key) {
+        nicheSortDir = nicheSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        nicheSortKey = key;
+        nicheSortDir = 'desc';
+      }
+      renderNicheLeaderboard();
+    });
   });
-  renderDashboard('all');
+
+  // ------------------------------------------------------------------
+  // Master render
+  // ------------------------------------------------------------------
+  function renderDashboard() {
+    renderProfileStats();
+    renderSalesLeaderboard();
+    renderNicheLeaderboard();
+  }
+
+  initRoleControls();
+  renderDashboard();
 </script>
 
 </html>

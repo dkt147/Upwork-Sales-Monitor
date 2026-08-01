@@ -687,6 +687,14 @@
       }]);
       localStorage.setItem('upwork_profiles', JSON.stringify(defaultProfiles));
     }
+    // After initialisation, sort by descending ID (newest first)
+    const raw = JSON.parse(localStorage.getItem('upwork_profiles') || '[]');
+    raw.sort((a, b) => {
+      const numA = parseInt(a.id.replace('p', '')) || 0;
+      const numB = parseInt(b.id.replace('p', '')) || 0;
+      return numB - numA;
+    });
+    localStorage.setItem('upwork_profiles', JSON.stringify(raw));
   }
   initProfiles();
   const biddersList = JSON.parse(localStorage.getItem('upwork_bidders') || '[]');
@@ -757,6 +765,7 @@
           <div class="profile-meta-item">Due Date <strong>${p.dueDate || '—'}</strong></div>
           <div class="profile-meta-item">Bidder <strong>${getBidderName(p.bidderId)}</strong></div>
           <div class="profile-meta-item">Total Proposals <strong>${p.proposals ? p.proposals.length : 0}</strong></div>
+          <div class="profile-meta-item">Created <strong>${p.createdAt || '—'}</strong></div>
         </div>
         <div class="profile-actions"><button class="btn btn-ghost btn-sm" onclick="openDetails('${p.id}')">Details</button></div>
       </div>
@@ -827,7 +836,7 @@
       data.id = 'p' + Date.now();
       data.createdAt = dateNow;
       data.proposals = [];
-      profiles.push(data);
+      profiles.unshift(data);   // 👈 new profile goes to top
       closeModal('modal-add-profile');
     }
     saveProfilesToStorage();
